@@ -38,6 +38,8 @@ Melete 是一个 Agent Skill。装进你常用的 AI 工具以后，对它说一
 
 **环境要求**：复盘本身不需要任何依赖。生成长图需要 Node.js 22 以上，以及电脑上已经装好的 Chrome、Edge 或 Chromium；没有的话会退回到 HTML。
 
+在能执行命令的工具里，用 `node scripts/melete-digest.mjs --detect` 查看可用的本机记录。摘要默认读取当前工具的记录，可用 `--source` 指定其他来源，用 `--hide-projects` 隐藏已识别的项目名。
+
 ## 数据与模型
 
 支持文件操作的工具默认将复盘保存在 `~/.melete/skill/reviews/`。对话由当前工具及其选用的模型处理。自我观察单独收起，分享文件只包含其余三域。

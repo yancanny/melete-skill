@@ -22,6 +22,8 @@ En un chat web sin instalador de habilidades, sube `references/lens/export/lens-
 
 La revisión no necesita dependencias de software. Para generar una imagen larga se necesita Node.js 22 o posterior y Chrome, Edge o Chromium instalado; si no, se puede usar HTML.
 
+En las herramientas que admiten comandos, usa `node scripts/melete-digest.mjs --detect` para consultar los historiales locales disponibles. El resumen usa por defecto el historial de la herramienta actual. Usa `--source` para elegir otra fuente y `--hide-projects` para ocultar los nombres de proyectos reconocidos.
+
 ## Datos y tratamiento por el modelo
 
 En las herramientas con acceso a archivos, las revisiones se guardan en `~/.melete/skill/reviews/`. El tratamiento de las conversaciones depende de la herramienta y el modelo que uses. La carta privada queda fuera de las exportaciones.

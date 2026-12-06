@@ -22,6 +22,8 @@ In a web chat without a Skill installer, upload `references/lens/export/lens-for
 
 The review itself has no software dependencies. Creating a long image needs Node.js 22 or later and an installed Chrome, Edge or Chromium; otherwise HTML is available.
 
+In tools that can run commands, use `node scripts/melete-digest.mjs --detect` to check which local histories are available. The summary defaults to the current tool. Use `--source` to choose another source and `--hide-projects` to hide recognized project names.
+
 ## Data and model processing
 
 In tools with file access, debriefs are saved under `~/.melete/skill/reviews/`. Conversation processing depends on the tool and model you use. The private letter stays out of exports.
