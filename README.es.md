@@ -4,7 +4,7 @@
 
 Revisa cómo trabajáis tú y la IA.
 
-Melete es una habilidad para agentes que ayuda a reflexionar sobre tus conversaciones con la IA. Pídele una revisión y podrá presentar observaciones con sus fuentes, posibles interpretaciones, una pregunta y, si has expresado un objetivo, pequeños experimentos para revisar más adelante. La conducta de la propia IA también forma parte de la revisión. Melete no asigna puntuaciones ni decide por ti qué es un buen uso.
+Melete es una habilidad para agentes que ayuda a reflexionar sobre tus conversaciones con la IA. Pídele una revisión y podrá presentar observaciones con sus fuentes, posibles interpretaciones, una pregunta y, si has expresado un objetivo, pequeños experimentos para revisar más adelante. La conducta de la propia IA también forma parte de la revisión.
 
 ## Qué puede hacer
 
@@ -22,15 +22,13 @@ En un chat web sin instalador de habilidades, sube `references/lens/export/lens-
 
 La revisión no necesita dependencias de software. Para generar una imagen larga se necesita Node.js 22 o posterior y Chrome, Edge o Chromium instalado; si no, se puede usar HTML.
 
-## Principios y privacidad
+## Datos y tratamiento por el modelo
 
-Melete hace visible tu forma de trabajar y deja el juicio en tus manos. Las observaciones deben remitir a conversaciones y ofrecer más de una lectura cuando sea posible. La IA también se revisa. El proyecto no opera servidores ni recopila datos; el tratamiento de las conversaciones depende de la herramienta y el modelo que elijas. La carta privada nunca se incluye en lo compartido. Puedes pedir que se borren los archivos generados y Melete no sirve para consultar datos de otras personas.
-
-El marco, la perspectiva social, la carta privada, las posibles prácticas de referencia, las cifras al compartir, las cuentas, la sincronización y las licencias futuras siguen abiertos a revisión. Las versiones publicadas conservan sus licencias. Se agradecen críticas y contribuciones; futuros rediseños pueden cambiar el comportamiento existente.
+En las herramientas con acceso a archivos, las revisiones se guardan en `~/.melete/skill/reviews/`. El tratamiento de las conversaciones depende de la herramienta y el modelo que uses. La carta privada queda fuera de las exportaciones.
 
 ## Comparativa de versiones de Melete
 
-Las cuatro versiones comparten el mismo marco de cuatro espejos (cómo usas la IA, cómo se comportó la IA, interacción social y observación personal privada) y las mismas garantías: prioridad local, sin puntuaciones ni clasificaciones, sin servidor propio y sin incluir tu observación personal en las exportaciones. Se diferencian sobre todo en **dónde se instalan, qué historiales leen y lo completa que es su interfaz**:
+Las cuatro versiones comparten el mismo marco de cuatro espejos (cómo usas la IA, cómo se comportó la IA, interacción social y observación personal privada), y la observación personal queda fuera de las exportaciones por defecto. Se diferencian sobre todo en **dónde se instalan, qué historiales leen y lo completa que es su interfaz**:
 
 | Versión | Cómo se usa | Qué historiales lee | Interfaz y puntos clave | Ideal para |
 |---|---|---|---|---|
@@ -41,6 +39,6 @@ Las cuatro versiones comparten el mismo marco de cuatro espejos (cómo usas la I
 
 ## Estructura y licencia
 
-`SKILL.md` es la entrada; `references/` contiene los principios, el mapa y las pautas del informe; `scripts/` incluye herramientas locales opcionales y `assets/share.html` la plantilla para compartir.
+`SKILL.md` es la entrada; `references/` contiene el mapa y las pautas del informe; `scripts/` incluye herramientas locales opcionales y `assets/share.html` la plantilla para compartir.
 
 Código y recursos: Apache-2.0. El mapa y la especificación escrita: CC BY 4.0. El nombre Melete está reservado por su autora o autor; la atribución y los límites sobre la consulta de datos ajenos se describen en [NOTICE](NOTICE).

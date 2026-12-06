@@ -22,15 +22,13 @@ In a web chat without a Skill installer, upload `references/lens/export/lens-for
 
 The review itself has no software dependencies. Creating a long image needs Node.js 22 or later and an installed Chrome, Edge or Chromium; otherwise HTML is available.
 
-## Principles and privacy
+## Data and model processing
 
-Melete makes your use visible and leaves judgment to you. Observations should be traceable to conversations, with more than one reading where possible. It reviews the AI as well. The project runs no server and collects no data; how conversation material is processed depends on the AI tool and model you choose. Your private letter never enters shared output. You can ask to delete Melete-generated files, and Melete is not a tool for viewing other people's data.
-
-The framework, the society view, the private letter, possible reference practices, sharing numbers, accounts, sync and future licensing remain open to revision. Existing released versions retain their licenses. The project welcomes critique and contributions; future redesigns may change existing behavior.
+In tools with file access, debriefs are saved under `~/.melete/skill/reviews/`. Conversation processing depends on the tool and model you use. The private letter stays out of exports.
 
 ## Compare Melete versions
 
-All four versions use the same four-mirror review framework (how you use AI, how AI performed, social interaction, and private self-observation) and share the same core boundaries: local-first, no scores or rankings, no server, and self-observation never leaves your device or enters exports. They mainly differ in **where they run, which histories they read, and how rich the interface is**:
+All four versions use the same four-mirror review framework (how you use AI, how AI performed, social interaction, and private self-observation), with self-observation excluded from exports by default. They mainly differ in **where they run, which histories they read, and how rich the interface is**:
 
 | Version | How to use it | What history it reads | Interface & highlights | Best for |
 |---|---|---|---|---|
@@ -41,6 +39,6 @@ All four versions use the same four-mirror review framework (how you use AI, how
 
 ## Layout and license
 
-`SKILL.md` is the entry point; `references/` holds the principles, lens and report guidance; `scripts/` contains optional local tools and `assets/share.html` the sharing template.
+`SKILL.md` is the entry point; `references/` holds the Lens and report guidance; `scripts/` contains optional local tools and `assets/share.html` the sharing template.
 
 Code and assets: Apache-2.0. The Lens and written specification: CC BY 4.0. The Melete name is reserved by the author; attribution and limits on viewing other people's data are described in [NOTICE](NOTICE).
