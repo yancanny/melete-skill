@@ -1,10 +1,28 @@
 # Melete Skill
 
-English | [简体中文](README.zh-CN.md) | [Español](README.es.md)
+[简体中文](README.zh-CN.md) · English · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
-Look back at how you and AI work together.
+Reflect on how you work with AI. Review in chat. On supported tools, you can also authorize local records from other AI tools.
 
-Melete is an Agent Skill for reflecting on your conversations with AI. Ask your agent for a debrief and it can offer observations grounded in evidence, possible interpretations, a question to consider, and—when you have stated a goal—small experiments for a later review. The AI's own conduct is part of the review. Melete does not assign a score or decide what good use means for you.
+**In your AI agent chat, say**
+
+```text
+Help me use melete-skill from GitHub to review how I work with AI.
+```
+
+**Four editions**
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+
+All four editions share the four-mirror framework: how you use AI, how AI performed, social interaction, and self-observation.
+
+### Fictional example
+
+![Fictional example · Melete](docs/demo/en.png)
+
+- **I tried to cut a meeting and ended up rehearsing five conversations with AI.**
+- **I ran an A/B test overnight. The agent had set up both groups the same way.**
+- **Turn your workflow into a Skill** · **Ask AI to quiz you after studying**
 
 ## What it can do
 

@@ -1,10 +1,28 @@
 # Melete Skill
 
-[English](README.md) | [简体中文](README.zh-CN.md) | Español
+[简体中文](README.zh-CN.md) · [English](README.md) · Español · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
-Revisa cómo trabajáis tú y la IA.
+Revisa cómo trabajas con la IA. Haz la revisión en el chat. Con tu permiso, puede incluir historiales locales de otras herramientas compatibles.
 
-Melete es una habilidad para agentes que ayuda a reflexionar sobre tus conversaciones con la IA. Pídele una revisión y podrá presentar observaciones con sus fuentes, posibles interpretaciones, una pregunta y, si has expresado un objetivo, pequeños experimentos para revisar más adelante. La conducta de la propia IA también forma parte de la revisión.
+**En el chat de tu agente de IA, escribe**
+
+```text
+Ayúdame a revisar mi colaboración con la IA con melete-skill de GitHub.
+```
+
+**Cuatro versiones**
+
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+
+Las cuatro versiones comparten un marco de cuatro espejos: cómo usas la IA, cómo actuó, la interacción social y la autoobservación.
+
+### Ejemplo ficticio
+
+![Ejemplo ficticio · Melete](docs/demo/es.png)
+
+- **Quería cancelar una reunión y acabé ensayando cinco conversaciones.**
+- **Dejé una prueba A/B toda la noche. Ambos grupos tenían la misma configuración.**
+- **Convierte tu método en una Skill** · **Pídele a la IA que te ponga a prueba**
 
 ## Qué puede hacer
 
