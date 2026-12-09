@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Add Korean to offline HTML reports and the 16-method library.
+- Reuse unchanged DSH session summaries in a local cache, with sensitive strings removed before writing.
+
 ## 0.5.4
 
 - Discover Melete in eight languages and use the same four-mirror framework across the four editions.

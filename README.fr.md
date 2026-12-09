@@ -4,6 +4,8 @@
 
 Reviens sur ta façon de travailler avec l’IA. Fais le bilan dans le chat. Avec ton accord, il peut inclure les historiques locaux d’autres outils compatibles.
 
+Le rapport HTML hors ligne et la bibliothèque de méthodes sont disponibles en coréen (한국어).
+
 **Dans le chat de ton agent IA, écris**
 
 ```text
