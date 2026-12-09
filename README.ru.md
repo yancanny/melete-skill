@@ -1,6 +1,6 @@
 # Melete Skill
 
-[简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · Русский · [Português](README.pt.md)
+[简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · Русский · [Português](README.pt.md)
 
 Посмотрите, как вы работаете вместе с ИИ. Проведите разбор в чате. С вашего разрешения можно включить локальные истории других поддерживаемых инструментов.
 

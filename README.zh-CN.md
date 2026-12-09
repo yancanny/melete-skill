@@ -1,6 +1,6 @@
 # Melete Skill
 
-简体中文 · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+简体中文 · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 回看你和 AI 怎么一起做事。 在对话里复盘，也可在授权后纳入支持的其他工具的本机记录。
 
@@ -36,6 +36,17 @@ Melete 是一个 Agent Skill。装进你常用的 AI 工具以后，对它说一
 - **一个问题，和小实验**：留一个问题给你想。如果你说过想改变什么，再给一两个小实验，下次复盘时看看有没有变化。
 - **写给你自己的信**：从你亲手写下的话里，看见你在乎什么、你的心绪和身体状况。AI 也会说出它对你的猜测，涉及健康时甚至会猜可能的病名——AI 的判断并不准确，请以医生的诊断为准。默认收着，想看时才打开。
 - **文字和图片一起交付**：支持本地渲染时，首轮复盘附上多页 PNG，随后询问是否需要详细交互 HTML。文件在本机生成，分享去向由你决定。
+
+## Melete 的其他版本与区别
+
+四个版本看的是同一套四面镜子（你的用法、AI 的表现、社会互动、自我观察）。主要区别在**装在哪、能看谁的记录**：
+
+| 版本 | 怎么用 | 能看哪些记录 | 界面与特色 | 最适合谁 |
+|---|---|---|---|---|
+| [Melete Skill](https://github.com/yancanny/melete-skill) | 放进任意支持技能的 AI 工具，或上传给网页版 AI，说一声「复盘」即可 | 多种常见 AI 工具记录（DSH、Claude Code、Codex、WorkBuddy）、上传的导出文件，纯对话也能用 | 没有独立界面，直接在聊天里写报告；支持用本地脚本生成长图或网页 | 用多种 AI 工具，或想在聊天框里零门槛试一试的人 |
+| [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) | 在 DSH 插件页启用后，点左侧栏「复盘」 | 仅 DSH 本机记录 | **完整体验基准**：共用 8 种古代文明主题、时间胶囊、众声瀑布流、方法库、8 种语言、长图与离线交互 HTML 统一导出，**还会额外统计你用过哪些工具和插件** | 主力用 DSH，想要最完整视觉体验和工具使用回顾的人 |
+| [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) | 在 Antigravity 里输入 `/melete`（装本机小助手后侧栏也有固定按钮） | 仅 Antigravity 本机记录 | 与 DSH 相同的完整共用界面和 8 种文明主题；**默认优先用电脑本地模型（完全不联网）**，只有手动开启云端后才把脱敏摘要交给云模型，并限制 AI 不能动你的文件 | 主力用 Antigravity，既想要完整界面又看重「默认不联网 / 可控上云」的人 |
+| [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) | 在 Magpie 安装后，打开侧栏「Melete 复盘」 | DSH 与 Codex（**支持勾选两个一起合看**） | 与 DSH 相同的完整共用界面、8 种文明主题与 8 种语言；**两家 AI 各自看各自记录、互相保密**，汇总时自动核对每句话出自哪家 | 同时用 DSH 和 Codex、想放在一起合并对比复盘的人 |
 
 ## 怎么用
 
@@ -91,15 +102,3 @@ scripts/                生成长图、检查分享、读取 DSH 记录
 - 代码（`scripts/`、`assets/`）：Apache License 2.0，见 `LICENSE`。
 - 照见图谱与文字规范（`references/`、`SKILL.md`）：CC BY 4.0。
 - "Melete"名称由作者保留：使用名称须注明来源，且不得用于查看他人数据的功能。详见 `NOTICE`。
-
-
-## Melete 的其他版本与区别
-
-四个版本看的是同一套四面镜子（你的用法、AI 的表现、社会互动、自我观察），自我观察默认不进入分享。主要区别在**装在哪、能看谁的记录、界面简还是全**：
-
-| 版本 | 怎么用 | 能看哪些记录 | 界面与特色 | 最适合谁 |
-|---|---|---|---|---|
-| [Melete Skill](https://github.com/yancanny/melete-skill) | 放进任意支持技能的 AI 工具，或上传给网页版 AI，说一声「复盘」即可 | 多种常见 AI 工具记录（DSH、Claude Code、Codex、WorkBuddy）、上传的导出文件，纯对话也能用 | 没有独立界面，在聊天里交付报告与本地长图，可另要交互 HTML | 用多种 AI 工具，或想在聊天框里零门槛试一试的人 |
-| [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) | 在 DSH 插件页启用后，点左侧栏「复盘」 | 仅 DSH 本机记录 | **完整体验基准**：8 种古代文明主题、众声瀑布流、方法库、8 种语言、可编辑明信片，**还会额外统计你用过哪些工具和插件** | 主力用 DSH，想要最完整视觉体验和工具使用回顾的人 |
-| [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) | 在 Antigravity 里输入 `/melete`（装本机小助手后侧栏也有固定按钮） | 仅 Antigravity 本机记录 | 与 DSH 相同的完整界面和 8 种文明主题；**默认优先用电脑本地模型（完全不联网）**，只有手动开启云端后才把脱敏摘要交给云模型，并限制 AI 不能动你的文件 | 主力用 Antigravity，既想要完整界面又看重「默认不联网 / 可控上云」的人 |
-| [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) | 在 Magpie 安装后，打开侧栏「Melete 复盘」 | DSH 与 Codex（**支持勾选两个一起合看**） | 专为窄侧栏设计的轻巧单列界面（去掉古文明背景、众声与方法库，提供中/英双语）；**两家 AI 各自看各自记录、互相保密**，汇总时自动核对每句话出自哪家 | 同时用 DSH 和 Codex、想放在一起合并对比复盘且偏爱简洁界面的人 |

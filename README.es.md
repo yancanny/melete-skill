@@ -1,6 +1,6 @@
 # Melete Skill
 
-[简体中文](README.zh-CN.md) · [English](README.md) · Español · [日本語](README.ja.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
+[简体中文](README.zh-CN.md) · [English](README.md) · Español · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 Revisa cómo trabajas con la IA. Haz la revisión en el chat. Con tu permiso, puede incluir historiales locales de otras herramientas compatibles.
 
