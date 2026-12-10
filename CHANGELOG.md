@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 0.5.5 — 2026.12.10
 
 - Add Korean to offline HTML reports and the 16-method library.
 - Reuse unchanged DSH session summaries in a local cache, with sensitive strings removed before writing.
