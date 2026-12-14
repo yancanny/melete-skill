@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Review-card titles now state an evidence-bounded judgment instead of repeating the event, with the concrete event opening the body. Judgment labels, mechanism wording, and direction criteria are plainer; prompts ask for a neutral stance but an explicit call when the evidence warrants it, and name AI the way the output language normally does.
+
 ## 0.5.6 — 2026.12.15
 
 - Long reviews now give four short progress checkpoints: after the local count, before four-domain reading, after the structured report is written, and before export.
