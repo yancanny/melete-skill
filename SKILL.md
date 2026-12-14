@@ -93,6 +93,8 @@ node <SKILL_ROOT>/scripts/melete-digest.mjs --source auto --stats
 node <SKILL_ROOT>/scripts/melete-digest.mjs --source auto
 ```
 
+Code 模式可在这条命令后加 `--progress`：脚本只把「清点来源 / 读取哪个来源 · n / m / 整理摘要」写到工具日志（stderr），不调用模型；是否实时显示取决于宿主如何展示工具日志。对话里仍只用下面四句短报。
+
 只取**用户亲手写的话**和 AI 的回复；系统提示、Skill 目录、插件注入的内容不算用户的话。读取历史时主动留意**AI 行为信号**：用户纠偏打断三元组（AI 上轮动作 → 用户纠偏/喊停 → AI 随后回应）、工具报错/中止前后切片、AI 长回复的开头与转折，至少为 AI 侧保留约 25%–30% 的材料配额，避免「AI 的表现」被用户消息淹没。
 
 ### 2. 定回看范围
@@ -105,7 +107,7 @@ node <SKILL_ROOT>/scripts/melete-digest.mjs --source auto
 
 ### 3. 回看
 
-耗时较长时，按记录清点、观察提炼和出图三个节点简短报进度。
+耗时较长时，只在四个节点各用一句短话报进度：清点完成（来源、所选范围与实际可读条数）→ 开始提炼四域 → 结构化报告写成（准备出图）→ 开始出图。每次只说一句，不逐条播报，不重复工具日志；实际数量拿不到时不要猜。
 
 读 `references/lens/` 下的 `values.md`、`network.md`、`procedure.md` 及 `references/report-template.md`，按**双层专家文风**与四域目录撰写。各域文件用到时再读（AI 一侧重点参照 `a-ai-to-human.md`）。纯对话环境读不了多个文件时，用 `references/lens/export/lens-for-chat.md`（合订本）。
 

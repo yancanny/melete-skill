@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Long reviews now give four short progress checkpoints: after the local count, before four-domain reading, after the structured report is written, and before export.
+- Code-mode users can add `--progress` to `melete-digest.mjs` to print local source counts and digest stages to the tool log; this adds no model call.
+
 ## 0.5.5 — 2026.12.10
 
 - Add Korean to offline HTML reports and the 16-method library.
