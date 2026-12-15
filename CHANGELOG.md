@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.8 — 2026.12.16
+
+- Method cards give How to try the visual priority, include a concrete example for judging the result, and no longer show time estimates.
+- Skill rules accept one verified quotation for a single-event card and reserve multiple sources for frequency or trend claims.
+
+- Review cards now show an evidence-bounded type judgment as the heading and retain the original event as the opening paragraph, with both fields checked before export.
+- Rename the optional reflective task to “试试这么做 / Try this” and add a short method-ideas step from the reviewed experience, with source URLs only when known.
+- Add WorkBuddy-compatible display fields and examples to the Skill manifest entry.
+
 ## 0.5.7 — 2026.12.15
 
 - Review-card titles now state an evidence-bounded judgment instead of repeating the event, with the concrete event opening the body. Judgment labels, mechanism wording, and direction criteria are plainer; prompts ask for a neutral stance but an explicit call when the evidence warrants it, and name AI the way the output language normally does.
