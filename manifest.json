@@ -1,6 +1,6 @@
 {
   "name": "melete",
-  "skill_version": "0.5.8",
+  "skill_version": "0.5.9",
   "lens_version": "0.5.3",
   "commit": "bc31f746154f700c25208bd7af0fe1ff20dd95eb",
   "commit_scope": "upstream_base",
@@ -33,5 +33,6 @@
         "运行本机无头浏览器"
       ]
     }
-  }
+  },
+  "release": "Melete 2026.12.16 · 明辨 Plus"
 }

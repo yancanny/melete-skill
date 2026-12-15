@@ -1,5 +1,7 @@
 # Melete Skill
 
+**Melete 2026.12.16 · 明辨 Plus**
+
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · 한국어 · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 AI와 어떻게 협업하고 있는지 되돌아봅니다. 대화 안에서 바로 복기할 수 있으며, 지원하는 도구에서는 다른 로컬 AI 도구의 기록도 함께 살필 수 있습니다.

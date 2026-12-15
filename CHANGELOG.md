@@ -1,4 +1,29 @@
 # Changelog
+## 0.5.9 — 2026.12.16 · 明辨 Plus
+
+加班时看到 RonnyHe提到总结今年的AI使用，我瞬间慌了，需要加快我发布的速度。不能再继续打磨了。
+
+> While working overtime, I saw RonnyHe mention summarizing this year's AI use. I panicked for a moment — I need to speed up my release. I cannot keep polishing it any longer.
+
+- Review cards now carry two titles: `eventTitle` keeps the original event sentence, while `title` is a “[degree/quality] + [role/type]” judgment that may describe character, psychology, or a stable type, within the bounds of evidence. `body` is assembled by code as eventTitle, a blank line, then the analysis; both title and body are checked, a bad title pair gets one card-level repair, and the event title is never substituted for the judgment. Existing reviews are unchanged and still readable.
+- Completed progress steps now show a green check, the active step shows a writing-pen cue. The setup area matches the range/model selectors; expanded More fills the right column when there is room and stretches to the same height. The cross-card previous/next pager is gone.
+- A single verified quotation is now enough for an event-level card; frequency or trend claims still prefer multiple sources. Prompts ask to cover every direction with even one solid clue.
+- DSH no longer repeats the host on AI-performance cards and reads a reply's model from its own message source, so the actual model (for example `codex/gpt-6-luna`) is shown instead of “model unconfirmed”. AGY gets the same identity display; Magpie keeps its multi-source summary.
+- Method cards give How to try the visual priority, add a concrete example for judging the result, and drop time estimates. The library stays at 28 methods.
+- Long-image sharing, Markdown, JSON, and detailed HTML use the same title pair and the same opening paragraph. A real review generated at 00:28 passed: all 10 cards had a separate eventTitle, 10/10 bodies began with it verbatim, and all titles were type judgments. Existing reviews were left alone.
+- All four releases share the identity Melete 2026.12.16 · 明辨 Plus (plus/benefit: 益（Plus）); this repository is version 0.5.9. The publishing rule now requires complete Chinese and English CHANGELOG and Release Notes for every GitHub update, checked against GitHub before and after publication.
+
+### 中文
+
+加班时看到 RonnyHe提到总结今年的AI使用，我瞬间慌了，需要加快我发布的速度。不能再继续打磨了。
+
+- 复盘卡采用双标题：`eventTitle` 保留原事件句，`title` 是「程度/品质 + 角色/类型」的类型判断，允许判断本质、心理、固定人格，但须有证据、程度和边界；`body` 由代码拼成事件标题、一个空行和分析正文。标题与正文都会校验，标题不合格只修该卡一次，不会用事件标题顶替；旧复盘不改写，仍可读。
+- 等待页的完成阶段显示绿色勾，正在写的阶段显示笔形动画；主页设置区与时间、模型选择器同宽，展开「更多」时在空间足够的一列布局里填满右侧并自然等高；跨卡的上一张／下一张翻页已删除。
+- 单次事件现在有一处可核对出处即可成卡，只有频率或趋势判断仍尽量用多处；提示词要求每个方向只要有一条可靠线索就写。
+- DSH 的「AI 的表现」卡不再重复宿主行，模型改从每条消息自己的来源读取，因此能看到 codex/gpt-6-luna 等实际模型，不再误报「模型未确认」；AGY 同步身份显示修复，Magpie 的多来源摘要保留。
+- 方法卡把「怎么上手」设为视觉重点，为「如何判断结果」加入具体例子，删掉「试一次的投入」；方法库保持 28 条。
+- 分享长图、Markdown、JSON 和详细 HTML 统一使用同一对标题与同一正文开头。用 00:28 的真实生成复盘验收：10 张卡全部有独立 eventTitle，10/10 的 body 第一段逐字等于它，标题均为类型判断；旧复盘未改。
+- 四端同步到 Melete 2026.12.16 · 明辨 Plus（Plus 的中文说明可写「益」）；本次本仓版本为 0.5.9。发布流程新增规定：每次更新 GitHub 必须同时写完整中文和 English 的 CHANGELOG 与 Release Notes，并在发布前后回读核对。
 
 ## 0.5.8 — 2026.12.16
 

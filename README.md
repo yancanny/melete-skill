@@ -1,5 +1,7 @@
 # Melete Skill
 
+**Melete 2026.12.16 · 明辨 Plus**
+
 [简体中文](README.zh-CN.md) · English · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 Reflect on how you work with AI. Review in chat. On supported tools, you can also authorize local records from other AI tools.
@@ -30,8 +32,8 @@ All four editions share the four-mirror framework: how you use AI, how AI perfor
 
 - Review a calendar year, the last 7, 30 or 90 days, the last 12 months, all available history, or a custom period. Coverage depends on the agent and what it can access.
 - Show several observations with sources and at least two possible readings. Review the AI's responses as well as your own choices.
-- Offer a question and, if you have described an intention, one or two small experiments to revisit later.
-- Offer a private letter based on your own words. It may include AI guesses about feelings or health; such guesses can be wrong and are not a medical diagnosis. The letter is kept closed by default and is never included in a share.
+- Offer a question and, if you have described an intention, a “Try this” next step to revisit later.
+- Offer a private letter based on your own words. It may include AI guesses about feelings or health; such guesses can be wrong and are not a medical diagnosis. The letter is kept enclosed by default; you choose whether a shared export includes it. The envelope is a reading posture, not encryption.
 - Get the written review and local PNGs together on supported hosts, then choose whether to add a detailed interactive HTML version.
 
 ## Compare Melete versions
