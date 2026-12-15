@@ -2,7 +2,7 @@
   "name": "melete",
   "skill_version": "0.5.9",
   "lens_version": "0.5.3",
-  "commit": "bc31f746154f700c25208bd7af0fe1ff20dd95eb",
+  "commit": "2bd6322f4602cded625ee25348987174225e309b",
   "commit_scope": "upstream_base",
   "released_at": "2026-12-16",
   "channel": "github",
