@@ -1,4 +1,9 @@
 # Changelog
+## 0.5.10 — 2026.12.20 · 明辨 Plus
+
+- 离线 HTML 报告在小屏幕上会折行显示长标题和标签，跳转到章节后导航不再遮住标题。
+- Offline HTML reports wrap long headings and tabs on small screens. Navigation no longer covers section headings after a jump.
+
 ## 0.5.9 — 2026.12.16 · 明辨 Plus
 
 加班时看到 RonnyHe提到总结今年的AI使用，我瞬间慌了，需要加快我发布的速度。不能再继续打磨了。
