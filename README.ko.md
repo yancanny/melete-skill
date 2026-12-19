@@ -14,11 +14,11 @@ AI와 어떻게 협업하고 있는지 되돌아봅니다. 대화 안에서 바�
 GitHub의 melete-skill로 내 AI 협업 방식을 복기해 줘.
 ```
 
-**네 가지 에디션**
+**나에게 맞는 Melete 선택하기**
 
-[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) · [Melete Desktop](https://github.com/yancanny/chatgpt-plugin-melete)
 
-네 에디션 모두 같은 네 가지 거울(당신의 AI 사용 방식, AI의 수행, 사회적 상호작용, 자기 관찰)로 AI 협업 습관과 역량을 되돌아봅니다.
+모든 에디션은 같은 네 가지 거울(당신의 AI 사용 방식, AI의 수행, 사회적 상호작용, 자기 관찰)로 AI 협업 습관과 역량을 되돌아봅니다.
 
 ### 가상의 예시
 

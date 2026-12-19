@@ -14,11 +14,11 @@ O relatório HTML offline e a biblioteca de métodos estão disponíveis em core
 Ajuda-me a rever como trabalho com IA usando o melete-skill do GitHub.
 ```
 
-**Quatro versões**
+**Escolha o seu Melete**
 
-[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete)
+[Melete Skill](https://github.com/yancanny/melete-skill) · [Melete for DSH](https://github.com/yancanny/dsh-plugin-melete) · [Melete for Magpie](https://github.com/yancanny/magpie-plugin-melete) · [Melete for Antigravity](https://github.com/yancanny/agy-plugin-melete) · [Melete Desktop](https://github.com/yancanny/chatgpt-plugin-melete)
 
-As quatro versões analisam como usas a IA, o comportamento da IA, a interação social e a auto-observação.
+Todas as versões analisam como usas a IA, o comportamento da IA, a interação social e a auto-observação.
 
 ### Exemplo fictício
 

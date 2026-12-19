@@ -1,4 +1,10 @@
 # Changelog
+
+## 0.5.11 — 2026.12.20
+
+- 多页分享长图与分享 HTML 底部落款不再重复显示「Melete · Melete ·」前缀；离线交互 HTML 的「你的用法 / AI 的表现 / 社会互动」三域标题与说明现完整适配九种语言。
+- Multi-page share PNGs and share HTML no longer repeat the "Melete ·" prefix in the footer signature, and offline interactive HTML now localizes H/A/S domain titles and subtitles across all 9 languages.
+
 ## 0.5.10 — 2026.12.20 · 明辨 Plus
 
 - 离线 HTML 报告在小屏幕上会折行显示长标题和标签，跳转到章节后导航不再遮住标题。
