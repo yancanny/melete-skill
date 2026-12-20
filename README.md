@@ -66,4 +66,4 @@ In tools with file access, debriefs are saved under `~/.melete/skill/reviews/`. 
 
 `SKILL.md` is the entry point; `references/` holds the Lens and report guidance; `scripts/` contains optional local tools and `assets/share.html` the sharing template.
 
-Code and assets: Apache-2.0. The Lens and written specification: CC BY 4.0. The Melete name is reserved by the author; attribution and limits on viewing other people's data are described in [NOTICE](NOTICE).
+Code and assets: starting from v0.6.0, the license switched from Apache-2.0 to **MITNC-1.0** (custom source-available license, `LicenseRef-MITNC-1.0`, see [LICENSE](LICENSE); prior Apache-2.0 releases and copies retain their original Apache-2.0 authorization). The Lens and written specification remain under CC BY 4.0. The Melete name is reserved by the author; attribution and limits on viewing other people's data are described in [NOTICE](NOTICE).

@@ -66,4 +66,4 @@ Todas las versiones comparten el mismo marco de cuatro espejos (cómo usas la IA
 
 `SKILL.md` es la entrada; `references/` contiene el mapa y las pautas del informe; `scripts/` incluye herramientas locales opcionales y `assets/share.html` la plantilla para compartir.
 
-Código y recursos: Apache-2.0. El mapa y la especificación escrita: CC BY 4.0. El nombre Melete está reservado por su autora o autor; la atribución y los límites sobre la consulta de datos ajenos se describen en [NOTICE](NOTICE).
+Código y recursos: desde v0.6.0 la licencia cambió de Apache-2.0 a **MITNC-1.0** (licencia personalizada de código fuente disponible, `LicenseRef-MITNC-1.0`, ver [LICENSE](LICENSE); las versiones y copias anteriores bajo Apache-2.0 conservan su autorización original). El mapa y la especificación escrita siguen bajo CC BY 4.0. El nombre Melete está reservado por su autora o autor; la atribución y los límites sobre la consulta de datos ajenos se describen en [NOTICE](NOTICE).

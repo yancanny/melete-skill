@@ -104,6 +104,6 @@ scripts/                生成长图、检查分享、读取 DSH 记录
 
 ## 许可
 
-- 代码（`scripts/`、`assets/`）：Apache License 2.0，见 `LICENSE`。
+- 代码（`scripts/`、`assets/`）：自 v0.6.0 起许可证从 Apache-2.0 切换为 **MITNC-1.0**（自定义源码可用许可，SPDX：`LicenseRef-MITNC-1.0`，见 `LICENSE`）；此前按 Apache-2.0 发布的旧版与副本仍保留原授权。
 - 照见图谱与文字规范（`references/`、`SKILL.md`）：CC BY 4.0。
 - "Melete"名称由作者保留：使用名称须注明来源，且不得用于查看他人数据的功能。详见 `NOTICE`。
