@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.0 — 2026.12.21 · Prisma Max
+
+### 中文
+- **内核与离线渲染器新增 9 件官方万花筒器物**：`ingredients`、`cutout`、`applause`、`credits`、`domino`、`volvelle`、`echo`、`erasurePoem` 与按气象传真图设计的 `weatherMap`，配备纸本/墨本深浅双色单强调色样式、九语固定标签与零 JS 离线 HTML 导出。
+- **自创 SVG 输出前质量体检**：新增 `validateCustomSvgQuality`，拦截过小/空图并自动将纯黑/纯白归一化为 `currentColor`，避免深浅模式下图形隐身。
+- **清单同步至 `v0.9.0`**，与四端插件保持同一 `Prisma Max` 数据基线。
+
+### English
+- **Added 9 new official Kaleidoscope artifacts to core & static HTML renderer**: `ingredients`, `cutout`, `applause`, `credits`, `domino`, `volvelle`, `echo`, `erasurePoem`, and the meteorological fax-style `weatherMap`, complete with Light/Dark editorial styling, 9-language chrome labels, and zero-JS offline HTML export.
+- **Pre-output SVG quality check**: Added `validateCustomSvgQuality` to reject tiny/empty SVGs and normalize extreme pure black/white fills to `currentColor` so diagrams stay legible in both Light and Dark themes.
+- **Manifest bumped to `v0.9.0`**, staying aligned with all four plugins on the `Prisma Max` baseline.
+
 ## 0.8.0 — 2026.12.20 · Prisma Max
 
 > **破坏性变更 / Breaking Change**：由于本轮进行了结构瘦身、以 Prisma Pro 数据格式为起始基线，对外期号由 `Prisma Pro` 升级为 **`Melete 2026.12.20 · Prisma Max`**。
