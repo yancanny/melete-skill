@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.0 — 2026.12.20 · Prisma Max
+
+> **破坏性变更 / Breaking Change**：由于本轮进行了结构瘦身、以 Prisma Pro 数据格式为起始基线，对外期号由 `Prisma Pro` 升级为 **`Melete 2026.12.20 · Prisma Max`**。
+
+### 中文
+- **版本升级说明（Pro → Max）**：内核与清单升级至 `v0.8.0` / `Melete 2026.12.20 · Prisma Max`，与四端插件统一以 Prisma Pro 格式为起始基线。
+- **长图分享三层分工与去重**：`render-share.mjs` 同步三层分工（标题 → 发现/代价 → 原话现场），有原话切片时省去重复的 `eventTitle`，并剥离「用户回复 / 你回复」等冗余前缀。
+- **原话标签口语化**：更新为直白人话（当时你是这么说的 / 当时 AI 是这么做的 / 当时你是这么对外的 / 你当时这么写 / 当时原话）。
+
+### English
+- **Edition upgrade (Pro → Max)**: Updated core skill and manifest to `v0.8.0` / `Melete 2026.12.20 · Prisma Max`, establishing Prisma Pro as the baseline format across all five repos.
+- **Share card 3-layer separation**: Updated `render-share.mjs` to omit redundant `eventTitle` when a verbatim moment snippet is present (keeping **Title → Takeaway → Verbatim moment**) and strip redundant "User replied" prefixes.
+- **Plain-language moment tags**: Updated moment tags to everyday phrasing ("What you said", "What AI did", "What went out", "What you wrote", "From the chat").
+
 ## 0.7.1 — 2026.12.20 · Prisma Pro
 
 ### 中文
