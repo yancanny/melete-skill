@@ -6,7 +6,7 @@
 
 Schau zurück, wie du mit KI arbeitest. Zieh im Chat Bilanz. Mit deiner Zustimmung können lokale Verläufe unterstützter Tools einfließen.
 
-Der Offline-HTML-Bericht und die Methodensammlung sind auf Koreanisch (한국어) verfügbar.
+Der Offline-HTML-Bericht und die Methodensammlung sind in neun Sprachen verfügbar.
 
 **Schreib in den Chat deines KI-Agenten**
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.1 — 2026.12.20 · Prisma Pro
+
+### 中文
+- 标题合同与报告模板同步精修：移除单一「……者」名词结尾与长示例锚定，改为 4–16 字起伏节奏；明确四域口气分化（H 偶发直白代价点破、A 去术语查账 + `polarity`、S 克制编辑、I 拆封后直白可靠伙伴）与方案 B 右栏标签；`glossary` 默认留空。
+- 自由复盘渲染与静态导出升级：新增自动居中排布的 `flow` 关系流转图解卡（带边标签避让底板），精选控量为 4–6 张，静态 HTML `.kp-grid > .kp-card` 补齐 `box-sizing: border-box`。
+- README 精简：各语言 README 统一表述为支持九种语言，不再单独点名韩语。
+
+### English
+- Refined title contract and report template: removed mandatory noun-label endings and the long anchor example in favor of varied 4–16 CJK-char (or equivalent) pacing; added four-domain voices (H occasional candid cost notes, A plain-language auditing with `polarity`, S restrained editor, I caring-blunt sealed partner), Scheme B side-rail labels, and default-empty `glossary`.
+- Upgraded Free reflection renderer and static export: added auto-laid-out `flow` diagrams with centered rows and edge-label pills, narrowed card counts to 4–6, and added `box-sizing: border-box` to `.kp-grid > .kp-card` in offline HTML.
+- README cleanup: simplified language notes to simply state nine languages across READMEs without singling out Korean.
+
 ## 0.7.0 — 2026.12.20 · Prisma Pro
 
 ### 中文

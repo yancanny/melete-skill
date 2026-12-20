@@ -6,7 +6,7 @@
 
 Reflect on how you work with AI. Review in chat. On supported tools, you can also authorize local records from other AI tools.
 
-The offline HTML report and method library are available in Korean (한국어).
+The offline HTML report and method library are available in nine languages.
 
 **In your AI agent chat, say**
 

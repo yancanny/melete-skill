@@ -6,7 +6,7 @@
 
 Revê a forma como trabalhas com a IA. Faz a revisão no chat. Com a tua autorização, pode incluir históricos locais de outras ferramentas compatíveis.
 
-O relatório HTML offline e a biblioteca de métodos estão disponíveis em coreano (한국어).
+O relatório HTML offline e a biblioteca de métodos estão disponíveis em nove idiomas.
 
 **No chat do teu agente de IA, escreve**
 

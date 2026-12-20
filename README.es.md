@@ -6,7 +6,7 @@
 
 Revisa cómo trabajas con la IA. Haz la revisión en el chat. Con tu permiso, puede incluir historiales locales de otras herramientas compatibles.
 
-El informe HTML sin conexión y la biblioteca de métodos están disponibles en coreano (한국어).
+El informe HTML sin conexión y la biblioteca de métodos están disponibles en nueve idiomas.
 
 **En el chat de tu agente de IA, escribe**
 
