@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.11.0 — 2026.12.21 · Prisma Max
+
+### 中文
+
+- 自由复盘在材料充足时，稳健模式通常生成 6–9 张卡，旗舰模式生成 8–12 张。
+- 新增独立「自画像」与「便笺」席位（不占普通卡片配额）：支持 2 个随机创作方向（近期降权）、白名单纯静态 SVG 小像、可选手动转交留言、诚实模型落款（区分共同参与者与仅负责复盘、支持隐藏来源导出）及末尾单瞬间便笺。
+- 修复自画像落款居中错位、引用双引号重复与同款署名重复问题；修复 manifest.json 中旧的 skill_version 字段并同步 README 版本标题。
+- 多页分享长图与分享 HTML 底部落款不再重复显示「Melete · Melete ·」前缀；离线交互 HTML 的「你的用法 / AI 的表现 / 社会互动」三域标题与说明现完整适配九种语言。
+
+### English
+
+- With enough material, Free Review aims for 6–9 cards in Balanced mode and 8–12 in Flagship mode.
+- Added independent Self-Portrait and Memo seats (separate from the ordinary card quota): 2 drawn optional creative directions (with recent-form weighting), sanitized static SVG vignette, optional manual-only note for later, honest model colophon (collaborator vs reviewer-only, hideable on export), and a single-moment closing memo slip.
+- Fixed colophon alignment, duplicate evidence quotation marks, and duplicate signoff labels; synced stale skill_version in manifest.json and README edition headers.
+- Multi-page share PNGs and share HTML no longer repeat the "Melete ·" prefix in the footer signature, and offline interactive HTML now localizes H/A/S domain titles and subtitles across all 9 languages.
+
 ## 0.10.0 — 2026.12.21 · Prisma Max
 
 ### 中文
@@ -25,11 +41,6 @@
 - Slimmed the review cover to 10 single-focus non-antithetical structures (book title, user quote, open question, single image, etc.), with the concise 2–3 sentence overview tucked inside a collapsible toggle.
 - Switched to a single-version, quote-rich public input: uses only redacted events and curated short quotes from the three public domains (H/A/S), never Self-Observation. Public exports still keep Free reflection with a transparent reminder that short public quotes may appear.
 - Moved **Enable AI free reflection** from Home → More → Advanced into **Settings** with an `i` privacy note; offline HTML and share PNGs render interactive cards as static expanded infographics (up to 4 full-card pages). Legacy `blocks` reviews remain fully compatible.
-
-## [Unreleased]
-
-- 多页分享长图与分享 HTML 底部落款不再重复显示「Melete · Melete ·」前缀；离线交互 HTML 的「你的用法 / AI 的表现 / 社会互动」三域标题与说明现完整适配九种语言。
-- Multi-page share PNGs and share HTML no longer repeat the "Melete ·" prefix in the footer signature, and offline interactive HTML now localizes H/A/S domain titles and subtitles across all 9 languages.
 
 ## 0.5.10 — 2026.12.20 · 明辨 Plus
 
