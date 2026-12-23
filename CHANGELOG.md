@@ -4,6 +4,7 @@
 
 ### 中文
 
+- 同步 `0.11.5 · Mneme Pro` 文案基线说明：协作复盘优先呈核心判断（非流水动作），记忆空间不复述 `summary`/`beats`，自画像展签更贴近签语且下方专业分析给出判断/机制/建议/边界，自由复盘去重并统一松弛口吻。
 - 同步纯静态离线 HTML 渲染器与 SVG 校验器（维持 `0.11.5 · Mneme Pro` 不升版）：`review-html-renderer.mjs` 支持展示经严格消毒的「AI 的信」极简线条小礼物 SVG（零脚本、跳过 `<iframe>` 交互游戏）；`validateCustomSvgQuality` 支持可选紧凑尺寸与禁用 `<text>` 并在消毒前规范化纯黑/纯白为 `currentColor`。
 - 同步 **Melete 2026.12.23 · Mneme Pro** 五步报告规范与纯静态离线 HTML 渲染器：新增「01 记忆空间」抽屉档案（含钉住/隐藏/注脚与公开导出隔离）、「03 AI 的信」（默认完整复盘自由发言，支持 `scope: "public"` 切换与弹窗原话旁注）及「04 自画像」双层结构（最多 8 枚博物馆展签与医生诊断提醒标记 + 客观分析档案）。
 - 多页分享长图统一收紧为 **最多 9 张**（适配朋友圈九宫格），超出时优先保留封面、公共三域与尾页并收敛自由复盘页数。
@@ -11,6 +12,7 @@
 
 ### English
 
+- Synced `0.11.5 · Mneme Pro` editorial guidance notes: Collaboration leads with core judgments, Memory Space avoids repeating `summary`/`beats`, Self-portrait placards read like fortune slips with judgment/mechanism/suggestion/boundary below, and Free Review deduplicates angles.
 - Synced the offline HTML renderer and SVG validator (staying on `0.11.5 · Mneme Pro`): `review-html-renderer.mjs` renders sanitized minimalist SVG gifts for Letter from AI (zero-script, omits interactive `<iframe>`), and `validateCustomSvgQuality` supports compact dimensions, optional `allowText: false`, and monochrome black/white normalization to `currentColor` prior to sanitization.
 - Synced the **Melete 2026.12.23 · Mneme Pro** five-step report spec and zero-script offline HTML renderer: added Step 01 Memory Space drawers (with pin/hide/note support and public-export filtering), Step 03 Letter from AI (open free speech over the full review by default, with `scope: "public"` option and popover margin notes), and Step 04 dual-layer Self-portrait (up to 8 museum placards with health-cue reminders plus analytical dossier).
 - Capped multi-page share decks at **9 images total** (ready for a 3×3 social grid), trimming overflow Free Review pages first while keeping cover, core collaboration chapters, and closing page.
