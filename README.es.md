@@ -1,12 +1,14 @@
 # Melete Skill
 
-**Melete 2026.12.21 · Prisma Max**
+**Melete 2026.12.23 · Mneme Pro · 0.11.5**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · Español · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 Revisa cómo trabajas con la IA. Haz la revisión en el chat. Con tu permiso, puede incluir historiales locales de otras herramientas compatibles.
 
 El informe HTML sin conexión y la biblioteca de métodos están disponibles en nueve idiomas.
+
+El informe HTML sin conexión puede incluir el Espacio de memoria, una carta de la IA y las cartelas del autorretrato, junto con las revisiones de colaboración y libre. Cada serie de imágenes para compartir tiene un máximo de nueve páginas.
 
 **En el chat de tu agente de IA, escribe**
 

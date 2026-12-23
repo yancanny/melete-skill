@@ -447,6 +447,18 @@ function stripSkillMomentPrefix(text) {
     });
   }
 
+  // Mneme Pro: keep multi-page share decks within the 9-image Moments grid cap.
+  const MAX_DECK_PAGES = 9;
+  if (pages.length > MAX_DECK_PAGES) {
+    const isFree = p => String(p.id || '').startsWith('free-');
+    const keepHead = pages.filter(p => !isFree(p) && p.id !== 'newworld');
+    const keepTail = pages.filter(p => p.id === 'newworld');
+    const freeRoom = Math.max(0, MAX_DECK_PAGES - keepHead.length - keepTail.length);
+    const kept = [...keepHead, ...pages.filter(isFree).slice(0, freeRoom), ...keepTail].slice(0, MAX_DECK_PAGES);
+    pages.length = 0;
+    pages.push(...kept);
+  }
+
   const pageDomain = { usage: ['H', usageCards], ai: ['A', aiCards], society: ['S', societyCards], self: ['I', selfCards] };
   const renderDirBar = (pid) => {
     const entry = pageDomain[pid];

@@ -1,12 +1,14 @@
 # Melete Skill
 
-**Melete 2026.12.21 · Prisma Max**
+**Melete 2026.12.23 · Mneme Pro · 0.11.5**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · Deutsch · [Русский](README.ru.md) · [Português](README.pt.md)
 
 Schau zurück, wie du mit KI arbeitest. Zieh im Chat Bilanz. Mit deiner Zustimmung können lokale Verläufe unterstützter Tools einfließen.
 
 Der Offline-HTML-Bericht und die Methodensammlung sind in neun Sprachen verfügbar.
+
+Der Offline-HTML-Bericht kann neben der Zusammenarbeit und dem freien Rückblick auch den Erinnerungsraum, einen KI-Brief und Schilder zum Selbstporträt zeigen. Ein Satz teilbarer Bilder umfasst bis zu neun Seiten.
 
 **Schreib in den Chat deines KI-Agenten**
 

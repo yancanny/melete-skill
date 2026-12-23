@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased]
+
+### 中文
+
+- 离线 HTML 可在协作复盘与自由复盘之外展示记忆空间、AI 的信和自画像展签。来信里的线稿礼物随浅深主题清晰显示，分享长图每组最多九页。
+- 协作分析先给核心判断，记忆空间的导语、主线和事件各有侧重，自画像用短签语搭配说明判断、机制、建议和边界的档案，自由复盘每张卡给一个新切口，整页保持统一口吻。
+- 规范沿用公开导出的隐私选择。离线 HTML 保持纯静态，可内嵌通过校验的 PNG。九语 README 同步 Mneme Pro 期号及导出说明。
+
+### English
+
+- Offline HTML can include Memory Space, a Letter from AI, and Self-portrait placards alongside Collaboration and Free Review. Outline gifts stay visible in light and dark themes, and each share-image set has up to nine pages.
+- Collaboration leads with a clear judgment. Memory Space gives the lead, main thread, and individual events distinct roles. Self-portrait pairs short fortune-slip placards with judgments, mechanisms, suggestions, and limits. Free Review offers one angle per card in a consistent voice.
+- Public export follows the selected privacy scope. Offline HTML stays static and can embed validated PNGs. The nine READMEs now describe the Mneme Pro edition and its export options.
+
 ## 0.11.0 — 2026.12.21 · Prisma Max
 
 ### 中文

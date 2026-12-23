@@ -1,12 +1,14 @@
 # Melete Skill
 
-**Melete 2026.12.21 · Prisma Max**
+**Melete 2026.12.23 · Mneme Pro · 0.11.5**
 
 简体中文 · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 回看你和 AI 怎么一起做事。 在对话里复盘，也可在授权后纳入支持的其他工具的本机记录。
 
 离线 HTML 报告和方法库支持九种语言。
+
+离线 HTML 可在协作复盘与自由复盘之外展示记忆空间、AI 的信和自画像展签。每组分享长图最多九页。
 
 **在你的 AI Agent 对话中，说**
 
@@ -93,7 +95,7 @@ SKILL.md                入口：流程与决策
 references/
   principles.md         复盘操作细则
   lens/                 照见图谱：怎么看
-  report-template.md    用词：禁用、慎用与替代说法
+  report-template.md    复盘写作与报告结构
   range.md              回看范围
   triggers.md           什么时候该用 Melete
   share-spec.md         分享放什么、不放什么
