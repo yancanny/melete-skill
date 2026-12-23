@@ -131,7 +131,14 @@ by: {做回顾的 AI}
 
 执行 [SKILL.md](../SKILL.md) 的组装和校验命令。最终卡片保留 `title`、`eventTitle`、`body` 与证据等原有字段，`body` 为 `${eventTitle}\n\n${analysis.trim()}`，草稿字段 `analysis` 在组装后移除。正文忽略首尾空白后，首段逐字等于 `eventTitle`。Markdown 或聊天文本以 `title` 作卡片小标题，以同样的首段顺序呈现正文。已保存的旧报告继续用原有标题和正文阅读。
 
-## 五、自由复盘（`freeReview` · Prisma Max 互动万花筒）
+## 五、Mneme Pro 五步扩展模块（`memory`、`aiLetter`、`portraitTraits` 与 `freeReview`）
+
+除四域协作与自我观察外，复盘报告现在按五步组织：
+
+- **01 记忆空间（`memory`）**：每期独立年鉴快照，采用抽屉档案室结构，记录主线（`threads` 含起点/转折/落点）、支线档案盒（`drawers`）、旁支小笺（`scraps`，允许记录用户真实写下的状态、偶发小事与灵感碎片）和未完线头（`openEnds`）。只记真实发生与原话出处，不打分、不催办；用户可通过 `memoryEdits` 钉住、隐藏或留一句注脚（公开导出自动排除 `kind: "mood"` 与个人注脚）。
+- **03 AI 的信（`aiLetter`）**：这是一次 AI 的自由发言，而非套模板的年度评价。以直白、坦诚、平等、不讨好的搭档身份，默认基于本次完整复盘记录自主表达欣赏、质疑、反思、分歧或任何值得讨论的内容（也可按用户要求收窄为 `scope: "public"` 仅公开协作层）。不预设主题、结构、情绪、结论或字数上限；若涉及情绪或健康猜测，标明是猜测并写明「AI 的判断并不准确，请以医生的诊断为准」。`highlights` 记录可核对原话旁注。
+- **04 自画像展签（`portraitTraits`）**：最多 8 枚旁观视角博物馆展签（`aura / taste / tell / taboo / power / element / compass / omen`），短而有画面感，欢迎鲜明概括与标签；每条挂用户亲述原话依据。若出现情绪或健康线索，标记 `hasHealthCue: true`，界面自动提示以医生诊断为准。下方分析档案保留客观行为与心理视角（可附 `perspective` 与 `signals`）。
+- **05 自由复盘（`freeReview` · 互动万花筒）**：
 
 每次复盘在同一轮交付常规四域报告与一份**单一版本**的**自由复盘**（仅依据公共三域 H/A/S 的 `eventTitle`、精选脱敏短原话与现场切片，不含「自我观察」）：
 

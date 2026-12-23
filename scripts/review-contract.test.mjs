@@ -724,3 +724,73 @@ test('selfPortrait & memo: independent seats, seeds, recentForms weighting, SVG 
   assert.ok(!shareCheck.issues?.some(x => x.kind === 'self' || x.kind === 'health'), `unexpected share redline: ${JSON.stringify(shareCheck.issues)}`);
   assert.equal(SELF_PORTRAIT_FORMS.length, 8);
 });
+
+test('Mneme Pro: Skill renders 5-step static HTML, isolates private memory/letter/placards, validates PNG data URIs, and caps share deck at 9', async () => {
+  const { renderInteractiveReviewHtml } = await import('./render-review-html.mjs');
+  const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  assert.equal(isStaticHtml(`<img src="${tinyPng}">`), true);
+  assert.equal(isStaticHtml('<img src="https://evil.example/x.png">'), false);
+  assert.equal(isStaticHtml('<img src="data:image/svg+xml;base64,PHN2Zz4=">'), false);
+
+  const sample = {
+    ...report(),
+    lang: 'zh',
+    title: 'Mneme Pro 测试',
+    meta: { lang: 'zh', range: '2026-12-01 ~ 2026-12-23', generation: { stages: 2 } },
+    memory: {
+      source: 'curated',
+      headline: '收口周',
+      lead: '五步就绪。',
+      threads: [{ id: 'th-1', title: '五步重构', span: '12.20–12.23', status: 'active', summary: '完成架构对齐。', beats: [] }],
+      drawers: [{ id: 'dr-1', title: '渲染排查', span: '12.22', status: 'done', summary: '修复遮挡。', outcome: '完成' }],
+      scraps: [
+        { id: 'sc-1', title: '凌晨疲劳', note: 'PRIVATE_SKILL_MOOD', kind: 'mood', evidence: [] },
+        { id: 'sc-2', title: '小点子', note: '加一个轻光标', kind: 'spark', evidence: [] },
+      ],
+      openEnds: [{ id: 'oe-1', title: '已隐藏线头', where: 'w', note: 'HIDDEN_OE' }],
+    },
+    memoryEdits: { pinned: ['dr-1'], hidden: ['oe-1'], notes: { 'th-1': 'PRIVATE_SKILL_NOTE' } },
+    aiLetter: {
+      scope: 'full',
+      title: '自由发言',
+      blocks: [{ kind: 'p', text: '坦诚相待。' }],
+      highlights: [{ phrase: '坦诚相待', quote: '我们坦诚聊一次', where: '2026-12-22', alt: '也可能是直说' }],
+      signoff: '搭档',
+      colophon: { displayName: 'Skill Model', generatedAt: '2026-12-23' },
+    },
+    portraitTraits: [{ slot: 'aura', title: '先封闸者', blurb: '先划边界再动手。', hasHealthCue: true, evidence: [{ quote: '先别动', where: '2026-12-20' }] }],
+  };
+
+  const fullHtml = renderInteractiveReviewHtml(sample, { includeSelf: true, showVerifiedSources: true });
+  assert.equal(isStaticHtml(fullHtml), true);
+  assert.match(fullHtml, /id="domain-M"/);
+  assert.match(fullHtml, /id="domain-L"/);
+  assert.match(fullHtml, /id="domain-I"/);
+  assert.match(fullHtml, /PRIVATE_SKILL_NOTE/);
+  assert.match(fullHtml, /先封闸者/);
+  assert.doesNotMatch(fullHtml, /HIDDEN_OE/);
+
+  const pubHtml = renderInteractiveReviewHtml(sample, { includeSelf: false, showVerifiedSources: false });
+  assert.equal(isStaticHtml(pubHtml), true);
+  assert.doesNotMatch(pubHtml, /id="domain-L"|id="domain-I"|PRIVATE_SKILL_MOOD|PRIVATE_SKILL_NOTE|先封闸者|Skill Model/);
+
+  // Public aiLetter survives includeSelf: false
+  const pubLetterHtml = renderInteractiveReviewHtml({ ...sample, aiLetter: { ...sample.aiLetter, scope: 'public' } }, { includeSelf: false });
+  assert.match(pubLetterHtml, /id="domain-L"/);
+  assert.match(pubLetterHtml, /Public layer only|仅公开协作层/);
+
+  // Deck hard cap <= 9 pages even with 4 free pages + cover + H/A/S/I + newworld
+  const bigDeck = {
+    ...sample,
+    deck: true,
+    matchedDims: ['H1', 'A1', 'S1'],
+    freeReview: {
+      mode: 'prose',
+      title: '自由',
+      blocks: Array.from({ length: 18 }, (_, i) => ({ type: 'prose', text: `第 ${i + 1} 段长文内容，`.repeat(12) })),
+    },
+  };
+  const deckHtml = renderDeckHtml(bigDeck, { includeSelf: true, includeFree: true });
+  const pageCount = (deckHtml.match(/data-page="[^"]+"/g) || []).length;
+  assert.ok(pageCount >= 5 && pageCount <= 9, `expected 5..9 share deck pages, got ${pageCount}`);
+});
