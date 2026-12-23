@@ -756,6 +756,12 @@ test('Mneme Pro: Skill renders 5-step static HTML, isolates private memory/lette
       blocks: [{ kind: 'p', text: '坦诚相待。' }],
       highlights: [{ phrase: '坦诚相待', quote: '我们坦诚聊一次', where: '2026-12-22', alt: '也可能是直说' }],
       signoff: '搭档',
+      gifts: [{
+        name: '两笔线稿',
+        why: '给这次复盘留个记号。',
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M8 24h32"/><path d="M24 8v32"/></svg>',
+      }],
+      game: { html: '<iframe src="https://example.invalid/"></iframe>' },
       colophon: { displayName: 'Skill Model', generatedAt: '2026-12-23' },
     },
     portraitTraits: [{ slot: 'aura', title: '先封闸者', blurb: '先划边界再动手。', hasHealthCue: true, evidence: [{ quote: '先别动', where: '2026-12-20' }] }],
@@ -765,6 +771,9 @@ test('Mneme Pro: Skill renders 5-step static HTML, isolates private memory/lette
   assert.equal(isStaticHtml(fullHtml), true);
   assert.match(fullHtml, /id="domain-M"/);
   assert.match(fullHtml, /id="domain-L"/);
+  assert.match(fullHtml, /\.lt-gift summary svg\{[^}]*fill:none;stroke:currentColor;stroke-width:1\.8;stroke-linecap:round;stroke-linejoin:round/);
+  assert.match(fullHtml, /class="lt-gift"><summary><svg[^>]*>[\s\S]*M8 24h32[\s\S]*两笔线稿/);
+  assert.doesNotMatch(fullHtml, /<script\b|<iframe\b/);
   assert.match(fullHtml, /id="domain-I"/);
   assert.match(fullHtml, /PRIVATE_SKILL_NOTE/);
   assert.match(fullHtml, /先封闸者/);

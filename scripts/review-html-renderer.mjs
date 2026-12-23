@@ -1168,7 +1168,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 .lt-gift{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 3%,transparent);font-size:13px;}
 .lt-gift summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:550;}
 .lt-gift summary::-webkit-details-marker{display:none;}
-.lt-gift summary svg{width:30px;height:30px;flex:0 0 30px;color:var(--ac);}
+.lt-gift summary svg{width:30px;height:30px;flex:0 0 30px;color:var(--ac);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .lt-gift p{margin:6px 0 0;color:var(--sub);line-height:1.55;}
 .lt-gift q{display:block;margin-top:4px;font-size:12px;color:var(--faint);}
 .pf-sculp{margin:14px auto 18px;text-align:center;}
