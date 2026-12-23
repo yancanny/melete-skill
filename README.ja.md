@@ -1,12 +1,14 @@
 # Melete Skill
 
-**Melete 2026.12.21 · Prisma Max**
+**Melete 2026.12.23 · Mneme Pro · 0.11.5**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · 日本語 · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 AI とどう協力してきたかを振り返る。 チャットで振り返れます。対応するツールのローカル履歴も、許可した範囲で取り込めます。
 
 オフラインHTMLレポートと実践方法集は9言語に対応しています。
+
+オフライン HTML では、協働と自由な振り返りに加えて、記憶の空間、AI からの手紙、自画像の展示ラベルも表示できます。共有用の画像は1セットにつき最大9ページです。
 
 **AI エージェントのチャットで、こう伝えてください**
 

@@ -4,21 +4,15 @@
 
 ### 中文
 
-- 离线 HTML 的 AI 来信礼物补上默认线稿，浅色和深色模式都看得清。写作规范同步判断先行、记忆空间分层、签语式展签，以及自由复盘选材去重与统一口吻。
-- 同步 `0.11.5 · Mneme Pro` 文案基线说明：协作复盘优先呈核心判断（非流水动作），记忆空间不复述 `summary`/`beats`，自画像展签更贴近签语且下方专业分析给出判断/机制/建议/边界，自由复盘去重并统一松弛口吻。
-- 同步纯静态离线 HTML 渲染器与 SVG 校验器（维持 `0.11.5 · Mneme Pro` 不升版）：`review-html-renderer.mjs` 支持展示经严格消毒的「AI 的信」极简线条小礼物 SVG（零脚本、跳过 `<iframe>` 交互游戏）；`validateCustomSvgQuality` 支持可选紧凑尺寸与禁用 `<text>` 并在消毒前规范化纯黑/纯白为 `currentColor`。
-- 同步 **Melete 2026.12.23 · Mneme Pro** 五步报告规范与纯静态离线 HTML 渲染器：新增「01 记忆空间」抽屉档案（含钉住/隐藏/注脚与公开导出隔离）、「03 AI 的信」（默认完整复盘自由发言，支持 `scope: "public"` 切换与弹窗原话旁注）及「04 自画像」双层结构（最多 8 枚博物馆展签与医生诊断提醒标记 + 客观分析档案）。
-- 多页分享长图统一收紧为 **最多 9 张**（适配朋友圈九宫格），超出时优先保留封面、公共三域与尾页并收敛自由复盘页数。
-- 静态 HTML 安全校验仅放行严格格式的内联 PNG 数据地址（用于嵌入雕塑静态预览图），继续拦截一切外部链接与 SVG 脚本向量。
+- 离线 HTML 可在协作复盘与自由复盘之外展示记忆空间、AI 的信和自画像展签。来信里的线稿礼物随浅深主题清晰显示，分享长图每组最多九页。
+- 协作分析先给核心判断，记忆空间的导语、主线和事件各有侧重，自画像用短签语搭配说明判断、机制、建议和边界的档案，自由复盘每张卡给一个新切口，整页保持统一口吻。
+- 规范沿用公开导出的隐私选择。离线 HTML 保持纯静态，可内嵌通过校验的 PNG。九语 README 同步 Mneme Pro 期号及导出说明。
 
 ### English
 
-- Offline HTML gives Letter from AI gifts default outlines for light and dark modes. The writing guide now leads with judgments, gives Memory Space sections distinct roles, pairs fortune-slip placards with practical analysis, and gives Free Review one angle per card and a consistent voice.
-- Synced `0.11.5 · Mneme Pro` editorial guidance notes: Collaboration leads with core judgments, Memory Space avoids repeating `summary`/`beats`, Self-portrait placards read like fortune slips with judgment/mechanism/suggestion/boundary below, and Free Review deduplicates angles.
-- Synced the offline HTML renderer and SVG validator (staying on `0.11.5 · Mneme Pro`): `review-html-renderer.mjs` renders sanitized minimalist SVG gifts for Letter from AI (zero-script, omits interactive `<iframe>`), and `validateCustomSvgQuality` supports compact dimensions, optional `allowText: false`, and monochrome black/white normalization to `currentColor` prior to sanitization.
-- Synced the **Melete 2026.12.23 · Mneme Pro** five-step report spec and zero-script offline HTML renderer: added Step 01 Memory Space drawers (with pin/hide/note support and public-export filtering), Step 03 Letter from AI (open free speech over the full review by default, with `scope: "public"` option and popover margin notes), and Step 04 dual-layer Self-portrait (up to 8 museum placards with health-cue reminders plus analytical dossier).
-- Capped multi-page share decks at **9 images total** (ready for a 3×3 social grid), trimming overflow Free Review pages first while keeping cover, core collaboration chapters, and closing page.
-- Updated static HTML validation to allow strictly verified inline PNG data URIs while continuing to block all external links and non-PNG vectors.
+- Offline HTML can include Memory Space, a Letter from AI, and Self-portrait placards alongside Collaboration and Free Review. Outline gifts stay visible in light and dark themes, and each share-image set has up to nine pages.
+- Collaboration leads with a clear judgment. Memory Space gives the lead, main thread, and individual events distinct roles. Self-portrait pairs short fortune-slip placards with judgments, mechanisms, suggestions, and limits. Free Review offers one angle per card in a consistent voice.
+- Public export follows the selected privacy scope. Offline HTML stays static and can embed validated PNGs. The nine READMEs now describe the Mneme Pro edition and its export options.
 
 ## 0.11.0 — 2026.12.21 · Prisma Max
 

@@ -1,12 +1,14 @@
 # Melete Skill
 
-**Melete 2026.12.21 · Prisma Max**
+**Melete 2026.12.23 · Mneme Pro · 0.11.5**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · 한국어 · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 AI와 어떻게 협업하고 있는지 되돌아봅니다. 대화 안에서 바로 복기할 수 있으며, 지원하는 도구에서는 다른 로컬 AI 도구의 기록도 함께 살필 수 있습니다.
 
 오프라인 HTML 보고서와 방법 모음은 9개 언어로 제공됩니다.
+
+오프라인 HTML 보고서에는 협업 복기와 자유 복기에 더해 기억 공간, AI의 편지, 자화상 전시 문구를 담을 수 있습니다. 공유 이미지는 한 묶음에 최대 9페이지입니다.
 
 **AI 에이전트 채팅에서 이렇게 말해 보세요**
 

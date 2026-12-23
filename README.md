@@ -1,12 +1,14 @@
 # Melete Skill
 
-**Melete 2026.12.21 · Prisma Max**
+**Melete 2026.12.23 · Mneme Pro · 0.11.5**
 
 [简体中文](README.zh-CN.md) · English · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
 Reflect on how you work with AI. Review in chat. On supported tools, you can also authorize local records from other AI tools.
 
 The offline HTML report and method library are available in nine languages.
+
+The offline HTML report can include Memory Space, a Letter from AI, and Self-portrait placards alongside Collaboration and Free Review. A set of share images is limited to nine pages.
 
 **In your AI agent chat, say**
 
