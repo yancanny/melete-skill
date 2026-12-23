@@ -9,7 +9,7 @@ import { checkShare, readShareFile } from './check-share.mjs';
 import { CIV_STYLES, formatSkillDim, pickCivilizationStyle, shareLocale } from './render-share.mjs';
 import { assertValidReview } from './review-contract.mjs';
 import { isSelfObservation, renderMeleteReviewHtml } from './review-html-renderer.mjs';
-import { buildCoverMeta, normalizeFreeReview } from './free-review.mjs';
+import { buildCoverMeta, normalizeFreeReview, validateCustomSvgQuality } from './free-review.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -203,6 +203,13 @@ export function renderInteractiveReviewHtml(data, { includeSelf = true, showVeri
     highlights: (Array.isArray(rawLetter.highlights) ? rawLetter.highlights : []).filter(h => h?.phrase && h?.quote).map(h => ({
       phrase: redact(h.phrase), quote: redact(h.quote), where: redact(h.where || ''), alt: redact(h.alt || ''),
     })),
+    gifts: (Array.isArray(rawLetter.gifts) ? rawLetter.gifts : []).map(g => {
+      const checked = typeof g?.svg === 'string' ? validateCustomSvgQuality(g.svg, { minWidth: 32, minHeight: 32, maxLen: 4500, allowText: false, minShapes: 2 }) : { ok: false, svg: '' };
+      const name = redact(g?.name || '').trim().slice(0, 24);
+      const why = redact(g?.why || '').trim().slice(0, 140);
+      const quotePhrase = redact(g?.quotePhrase || '').trim().slice(0, 120);
+      return (name && why && checked.ok && checked.svg) ? { name, why, ...(quotePhrase ? { quotePhrase } : {}), svg: checked.svg } : null;
+    }).filter(Boolean).slice(0, 4),
     colophon: showVerifiedSources && rawLetter.colophon ? rawLetter.colophon : null,
   } : null;
 
