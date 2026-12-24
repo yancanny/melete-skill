@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.9 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 修复离线 HTML 导出中便笺卡片（`.kp-mn-text`）圆角叠加左边粗线导致的边角月牙瑕疵，改为左侧直角对齐。
+
+### English
+
+- Fixed the left-border crescent-corner artifact on memo cards (`.kp-mn-text`) in offline HTML export by squaring the accented left edge.
+
 ## 0.11.8 — 2026.12.24 · Mneme Pro
 
 ### 中文
