@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.7 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 将 Melete 徽章（`assets/melete-logo.svg`）升级为纯矢量精修母版（严格同心双环、平滑手工贝塞尔曲线，透明底 `currentColor` 自适应深浅色），并同步更新离线 HTML 顶栏，消除旧描边锯齿，内联图标精简约 20 KB。
+
+### English
+
+- Refined the Melete emblem (`assets/melete-logo.svg`) with a clean hand-drawn vector master (strictly concentric double rings, smooth Bézier curves, transparent `currentColor` for light/dark adaptation), updating the offline HTML header while removing jagged edges and trimming ~20 KB from inline SVG assets.
+
 ## 0.11.6 — 2026.12.24 · Mneme Pro
 
 ### 中文
