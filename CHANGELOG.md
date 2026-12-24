@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.11.6 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 同步 Melete 新徽章（参照 CC0 雕塑《仕女与鹤、松鼠》头部沉思侧影，`assets/melete-logo.svg`）到离线 HTML 顶栏，深浅色自适应。
+- 离线 HTML 移除大圆角卡片上的单边粗「月牙边」（含记忆空间主线、碎片、导语与便笺），统一为等宽细描边，修复窄屏顶栏溢出。
+- 自由复盘卡片统一底盘并改用 4 个低饱和辅助色做克制点缀，写作规范补充「语言像真人写的。」。
+
+### English
+
+- Added the new Melete emblem (`assets/melete-logo.svg`, a monochrome contemplative profile inspired by the CC0 sculpture *Female Figure with Crane and Squirrel*) to the offline HTML header with automatic light/dark adaptation.
+- Removed thick single-side rounded "crescent" borders across offline HTML cards (including Memory Space threads, scraps, lead card, and memo) in favor of uniform 1px borders, and fixed narrow-screen header overflow.
+- Free Review cards share a unified base surface with a restrained 4-hue accent cycle, and the template adds a minimal "write like a real person" cue.
+
 ## 0.11.5 — 2026.12.23 · Mneme Pro
 
 ### 中文
