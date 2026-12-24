@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.8 — 2026.12.24 · Mneme Pro
+
+### 中文
+
+- 协调离线 HTML 顶栏的 Melete 徽章尺寸（由 `38px` 调整为 `46px`），与右侧两行品牌字组高度光学对齐。
+
+### English
+
+- Adjusted the Melete emblem in the offline HTML header from `38px` to `46px` for optical alignment with the two-line brand lockup.
+
 ## 0.11.7 — 2026.12.24 · Mneme Pro
 
 ### 中文
