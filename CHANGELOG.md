@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.11 — 2026.12.25
+
+### 中文
+
+- 更新 `references/share-spec.md`：补充自由复盘 15 张上限防填表原则、分享长图单页顺延至 5 张，以及「延伸统计」（`extraStats`）开放 JSON 规范与封面 1 行 `AI 估算` 摘要规则。
+
+### English
+
+- Updated `references/share-spec.md` with the 15-card Free Review ceiling guardrail, 5-card vertical share-page extension, open `extraStats` JSON schema, and 1-line cover `AI Estimate` summary rule.
+
 ## 0.11.10 — 2026.12.25
 
 ### 中文
