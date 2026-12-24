@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.10 — 2026.12.25
+
+### 中文
+
+- 更新 `references/share-spec.md`：补充统一 9 张长图顺序（含完整 AI 的信与礼物、自画像展签墙及 4 张档案卡上限）、动态尾页年份，以及「你的新世界」英中并列形态标签与标准书面语写作规范。
+
+### English
+
+- Updated `references/share-spec.md` with the unified 9-card long-image order (full AI letter and gifts, portrait placard wall with up to 4 dossier cards), dynamic footer year, and bilingual kind labels plus plain editorial wording for Your New World.
+
 ## 0.11.9 — 2026.12.24 · Mneme Pro
 
 ### 中文
