@@ -186,6 +186,8 @@ node <SKILL_ROOT>/scripts/render-review-html.mjs ~/.melete/skill/reviews/<文件
 | `references/triggers.md` | 该不该触发：正例、反例、说不清时 |
 | `references/discovery.md` | 「你的新世界」按需联网发现的范围与交付方式 |
 | `references/share-spec.md` | 分享放什么、不放什么、安全红线 |
+
+- 自由复盘 `freeReview.cards` 上限 15 张（天花板而非指标，不凑数）；可选 `extraStats`（「延伸统计」开放 JSON，3–5 项：`source: "local" | "ai-estimate"`，`definition` 仅在插件端悬停显示，分享长图不放口径说明）。
 | `references/gotchas.md` | 真实踩过的坑 |
 | `assets/share.html` | 单张精简分享模板 |
 | `scripts/validate-review.mjs` | 用草稿组装正文，交付前核验每张卡的双标题 |

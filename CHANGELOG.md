@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.12 — 2026.12.25
+
+### 中文
+
+- `scripts/free-review.mjs` 补齐 `normalizeExtraStats`，`SKILL.md` 补充自由复盘 15 张上限与 `extraStats`（「延伸统计」）说明，保持单一来源一致。
+
+### English
+
+- Added `normalizeExtraStats` to `scripts/free-review.mjs` and documented the 15-card Free Review ceiling and `extraStats` in `SKILL.md`.
+
 ## 0.11.11 — 2026.12.25
 
 ### 中文
