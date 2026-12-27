@@ -1,6 +1,21 @@
 # Changelog
 
 
+
+## 0.11.14 — 2026.12.28
+
+### 中文
+
+- `SKILL.md` 新增「输出语言跟随用户（含小众语言）」规则：默认使用用户当前对话/应答的语言输出报告（包括内置 9 语之外的小众语言），分享图与 HTML 可通过 `lang` 与 `labels` 本地化标题。
+- 同步 DSH 最新 `scripts/free-review.mjs` 与 `scripts/review-html-renderer.mjs`（记忆空间 12 个月时间泳道与水平可点节点轨道，外观与插件一致）。
+- 将 `assets/share.html` 内残留的旧日月圆环图标替换为新的无圆环人像徽标。
+
+### English
+
+- Added user-language output rule to `SKILL.md`: always judge and write in the language the user replies with (including minority languages outside the 9 built-in locales); share decks/HTML localize headings via `lang` and `labels`.
+- Synced `scripts/free-review.mjs` and `scripts/review-html-renderer.mjs` from DSH (including the 12-month Memory Space swimlane and horizontal milestone track for consistent plugin/Skill appearance).
+- Replaced the legacy sun-and-crescent emblem in `assets/share.html` with the new ringless portrait logo.
+
 ## 0.11.13 — 2026.12.27
 
 ### 中文
