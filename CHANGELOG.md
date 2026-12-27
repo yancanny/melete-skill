@@ -2,6 +2,18 @@
 
 
 
+## 0.11.15 — 2026.12.28
+
+### 中文
+
+- 分享长图渲染器（`scripts/render-share.mjs`）与 `references/share-spec.md` 对齐插件 `430px` 竖屏设计比例：柔和浅/深色纸夜配色、零月牙边、12 月山脊图 SVG、无圆环侧影徽标与 `2.5×` 高清 PNG 导出。
+- 同步最新 `scripts/free-review.mjs` 与 `scripts/review-html-renderer.mjs`：自由复盘支持带依据的状态/情绪/健康猜测与免责声明（含淡色「非医疗诊断」角标）；离线 HTML 移除 12 月泳道并恢复直读竖向时间线，清除信笺纸月牙边。
+
+### English
+
+- Aligned the Skill share renderer (`scripts/render-share.mjs`) and `references/share-spec.md` with the plugin `430px` portrait layout: soft light/dark palettes, zero crescent borders, 12-month ridge SVG, ringless portrait emblem, and `2.5×` Retina PNG export.
+- Synced updated `scripts/free-review.mjs` and `scripts/review-html-renderer.mjs`: Free Review supports evidence-backed mood/state/health guesses with disclaimers (plus subtle "Not medical advice" badges), and offline HTML restores the directly readable vertical timeline without the 12-month swimlane or letter crescent border.
+
 ## 0.11.14 — 2026.12.28
 
 ### 中文

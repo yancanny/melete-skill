@@ -166,7 +166,7 @@ by: {做回顾的 AI}
   - `stamp`（精选本人短原话邮票）
   - `note`（直白短评 / 一点代价 / 留白）
   - `customDiagram`（1–2 张专属纯白名单静态 SVG 图解，仅允许 `svg/g/path/circle/ellipse/rect/line/polyline/polygon/text/tspan` 及基础几何文字属性；无脚本、事件或外链；异常时自动退化为文字卡）
-- **静态展开与隐私**：离线详细 HTML 与分享 PNG 自动将每张互动卡、`selfPortrait` 与 `memo` 展开为静态内容，按完整卡片与 `priority` 排页（最多 4 张）。关闭「自我观察」导出时仍保留这份自由复盘（经项目名、来源名与 `self_letter` 过滤），并在提示中诚实标注“不含自我观察，但可能引用公开对话里的短原话”；关闭来源名称展示（`showVerifiedSources = false` / `--hide-sources`）时同步隐藏自画像落款中的模型身份字段。旧报告的 `blocks` 格式及无自画像/便笺的旧万花筒继续无损兼容。
+- **静态展开与隐私**：离线详细 HTML 与分享 PNG 自动将每张互动卡、`selfPortrait` 与 `memo` 展开为静态内容，按完整卡片与 `priority` 排页（最多 5 张单页顺延）。自由复盘基于脱敏记录生成，可包含对状态、情绪或健康的猜测（标明为猜测，涉及健康时标注「非医疗诊断」角标并提示以医生诊断为准）；对外分享前提醒用户核对可能包含的短原话或个人状态细节。关闭来源名称展示（`showVerifiedSources = false` / `--hide-sources`）时同步隐藏自画像落款中的模型身份字段。旧报告的 `blocks` 格式及无自画像/便笺的旧万花筒继续无损兼容。
 
 ```json
 "freeReview": {
