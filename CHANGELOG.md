@@ -2,6 +2,20 @@
 
 
 
+## 0.11.16 — 2026.12.29
+
+### 中文
+
+- 同步 `scripts/render-share.mjs`、`scripts/review-html-renderer.mjs`、`references/share-spec.md` 与 `references/report-template.md`：支持三域定义卡片（`domainProfiles`）及本地 8 家族几何底纹 SVG（随八大文明配色与明暗切换），无文明名/印记框/调试行。
+- 共享故事卡统一为无框淡点（`＋ / －`）与无框衬线开引号 `“`，修复封面副标重叠与英文 `shareMoment` 词界截断；离线 HTML `01 记忆空间` 升级为 Bento 脉络与成品/阶段展示，`04 自画像` 展签改为等尺寸无边框双色（浅 `#f6f0e3` / 深 `#252a33`）。
+- 同步 `scripts/dsh-digest-core.js` 按时间分桶采样与一次性测试回执降权，修复 `SKILL.md` 中一处断行的表格格式。
+
+### English
+
+- Synced `scripts/render-share.mjs`, `scripts/review-html-renderer.mjs`, `references/share-spec.md`, and `references/report-template.md` with optional three-domain definition cards (`domainProfiles`) and the offline 8-family geometric pattern SVG engine (zero civilization labels, stamp boxes, or debug lines).
+- Unified story cards around borderless `＋ / －` gain/cost markers and unboxed serif opening quotes; fixed cover epigraph overlap and English `shareMoment` word-boundary truncation. Upgraded offline HTML `01 Memory Space` to editorial Bento layout with works and stages, and made `04 Self Portrait` plaques equal-size borderless dual-mode tiles (`#f6f0e3` / `#252a33`).
+- Synced `scripts/dsh-digest-core.js` with proportional time-bucket sampling and probe-noise downweighting, and repaired a broken Markdown table row in `SKILL.md`.
+
 ## 0.11.15 — 2026.12.28
 
 ### 中文

@@ -375,18 +375,75 @@ function stripSkillMomentPrefix(text) {
   return String(text || '').trim().replace(/^(?:用户回复|你回复|用户说|你说|当时用户|User replied|You said|User said)\s*[：: ]*(?=[「『“"])/i, '');
 }
 
+function clipSkillMoment(raw, isZh, limit) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const maxLen = limit || (isZh ? 42 : 112);
+  const chars = [...s];
+  if (chars.length <= maxLen) return s;
+  if (isZh) return chars.slice(0, maxLen - 1).join('').trim() + '…';
+  const cut = s.slice(0, maxLen);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > maxLen * 0.55 ? cut.slice(0, sp) : cut).replace(/[,;:—–-]+$/, '').trim() + '…';
+}
+
+function buildSkillDefPatSvg(famRaw, density, seed, styleId) {
+  const fam = ['threshold', 'orbit', 'contour', 'lattice', 'ripple', 'mosaic', 'seal', 'bridge'].includes(famRaw) ? famRaw : 'contour';
+  const dScale = density === 'airy' ? 0.72 : density === 'rich' ? 1.32 : 1;
+  let s = (Number(seed) > 0 ? Math.floor(Number(seed)) : 4217) + fam.length * 997 + String(styleId || 'greek').charCodeAt(0) * 131;
+  const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const W = 440, H = 260; let els = '';
+  if (fam === 'threshold') {
+    const n = Math.max(3, Math.round(5 * dScale));
+    for (let i = 0; i < n; i++) { const x = 225 + rnd() * 35 + i * (165 / n), gY = 42 + rnd() * 140, gH = 34 + rnd() * 38; els += `<path d="M${x.toFixed(1)} 0 L${x.toFixed(1)} ${gY.toFixed(1)} L${(x + 17).toFixed(1)} ${gY.toFixed(1)} M${x.toFixed(1)} ${(gY + gH).toFixed(1)} L${(x + 17).toFixed(1)} ${(gY + gH).toFixed(1)} L${(x + 17).toFixed(1)} ${H}" fill="none" stroke="currentColor" stroke-width="1.05" opacity="${(0.36 + rnd() * 0.52).toFixed(2)}"/>`; }
+  } else if (fam === 'ripple') {
+    const cx1 = 365 + (rnd() - 0.5) * 42, cy1 = 62 + (rnd() - 0.5) * 36, n = Math.max(5, Math.round(8 * dScale));
+    for (let i = 1; i <= n; i++) els += `<circle cx="${cx1.toFixed(1)}" cy="${cy1.toFixed(1)}" r="${(i * 22).toFixed(1)}" fill="none" stroke="currentColor" stroke-width="1.05" opacity="${(0.66 - i * 0.045).toFixed(2)}"/>`;
+  } else if (fam === 'orbit') {
+    const cx = 372 + (rnd() - 0.5) * 34, cy = 88 + (rnd() - 0.5) * 44, n = Math.max(4, Math.round(6 * dScale));
+    for (let i = 1; i <= n; i++) els += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(28 + i * 24).toFixed(1)}" ry="${(16 + i * 15).toFixed(1)}" fill="none" stroke="currentColor" stroke-width="1" opacity="${(0.32 + (1 - i / (n + 2)) * 0.55).toFixed(2)}"/>`;
+  } else if (fam === 'lattice') {
+    for (let x = 216; x <= W; x += 28) els += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="currentColor" stroke-width=".9" opacity="${(0.22 + rnd() * 0.34).toFixed(2)}"/>`;
+    for (let y = 16; y <= H; y += 28) els += `<line x1="216" y1="${y}" x2="${W}" y2="${y}" stroke="currentColor" stroke-width=".9" opacity="${(0.20 + rnd() * 0.32).toFixed(2)}"/>`;
+  } else if (fam === 'mosaic') {
+    const n = Math.max(10, Math.round(18 * dScale));
+    for (let i = 0; i < n; i++) { const px = 215 + rnd() * 215, py = 14 + rnd() * 228, sz = 8 + rnd() * 22; els += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="2" fill="${i % 4 === 0 ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width=".95" opacity="${(0.22 + rnd() * 0.34).toFixed(2)}"/>`; }
+  } else if (fam === 'seal') {
+    els += `<rect x="292" y="48" width="112" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="1.35" opacity=".52"/><rect x="304" y="60" width="88" height="88" rx="3" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity=".46"/>`;
+  } else if (fam === 'bridge') {
+    for (let i = 0; i < 6; i++) { const yB = 175 + i * 16, x1 = W - (140 + i * 38) + 25; els += `<path d="M${x1.toFixed(1)} ${yB} Q${((x1 + W + 20) / 2 - 18).toFixed(1)} ${(38 + i * 18).toFixed(1)} ${W + 20} ${yB}" fill="none" stroke="currentColor" stroke-width="1.05" opacity="${(0.32 + (1 - i / 8) * 0.52).toFixed(2)}"/>`; }
+  } else {
+    for (let i = 0; i < 8; i++) { const b = 24 + i * 28; els += `<path d="M160 ${b} C255 ${b - 18} 345 ${b + 18} ${W + 24} ${b}" fill="none" stroke="currentColor" stroke-width="1" opacity="${(0.28 + (1 - Math.abs(i - 4) / 8) * 0.5).toFixed(2)}"/>`; }
+  }
+  return `<svg class="def-pat" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${els}</svg>`;
+}
+
+function renderSkillDefCard(profile, domId, styleId, isZh) {
+  if (!profile || !profile.archetype) return '';
+  const AXIS_POS = { left: '10%', 'mid-left': '30%', center: '50%', 'mid-right': '70%', right: '90%' };
+  const defFam = domId === 'H' ? 'threshold' : domId === 'A' ? 'ripple' : 'bridge';
+  const isLong = [...String(profile.archetype)].length > 8;
+  const pat = buildSkillDefPatSvg(profile.pattern?.family || defFam, profile.pattern?.density || 'balanced', profile.pattern?.seed || 4217, styleId);
+  const traits = Array.isArray(profile.traits) ? profile.traits.filter(Boolean).slice(0, 3) : [];
+  const axes = Array.isArray(profile.axes) ? profile.axes.filter(a => a && a.left && a.right && AXIS_POS[a.place]).slice(0, 3) : [];
+  const kicker = domId === 'H' ? (isZh ? 'H · 本期定调' : 'H · Profile') : domId === 'A' ? (isZh ? 'A · 本期画像' : 'A · Profile') : (isZh ? 'S · 本期定调' : 'S · Profile');
+  return `<div class="def-card" data-domain="${esc(domId)}">${pat}<div class="def-inner"><div class="def-kicker"><span class="def-dot"></span><span>${esc(kicker)}</span></div><div class="def-head"><h3 class="def-title${isLong ? ' is-long' : ''}">${esc(profile.archetype)}</h3>${profile.code ? `<span class="def-code">${esc(profile.code)}</span>` : ''}</div>${profile.tagline ? `<p class="def-tagline">${esc(profile.tagline)}</p>` : ''}${traits.length ? `<div class="def-traits">${traits.map(tr => `<span class="def-trait">${esc(tr)}</span>`).join('')}</div>` : ''}${axes.length ? `<div class="def-axes">${axes.map(ax => `<div class="def-axis"><div class="def-track"><i style="left:${AXIS_POS[ax.place]}"></i></div><div class="def-lbl"><span>${esc(ax.left)}</span><span>${esc(ax.right)}</span></div></div>`).join('')}</div>` : ''}</div></div>`;
+}
+
   const renderCards = (list, showSrc = false) => `<div class="cards">${list.map((c, idx) => {
     const isLead = idx === 0;
     const dimLabel = formatSkillDim(c.dimension, locale);
     const dt = c.shareDate ?? c.date ?? '';
-    const mm = stripSkillMomentPrefix(c.shareMoment ?? c.moment ?? '');
+    const mm = clipSkillMoment(stripSkillMomentPrefix(c.shareMoment ?? c.moment ?? ''), isZh, isZh ? 42 : 112);
     let text = renderShareCardText(c);
     if (mm && c.eventTitle) {
       const evEsc = esc(String(c.eventTitle).trim());
       if (text.startsWith(evEsc + '<br><br>')) text = text.slice((evEsc + '<br><br>').length);
       else if (text.startsWith(evEsc + '\n\n')) text = text.slice((evEsc + '\n\n').length);
     }
-    return `<article class="card${isLead ? ' lead' : ''}">${isLead ? '<span class="lead-q" aria-hidden="true">“</span>' : ''}${(dimLabel || dt) ? `<div class="kicker"><span>${dimLabel ? '● ' + esc(dimLabel) : ''}</span>${dt ? `<span class="cdate">${esc(dt)}</span>` : ''}</div>` : ''}<h2>${emph(c.title || '')}</h2>${text ? `<p${c.eventTitle && !mm ? ' class="dual-title-body"' : ''}>${text}</p>` : ''}${mm ? `<div class="moment-strip"><span class="mtag">${esc(skillMomentTag(c.dimension, isZh))}</span>${esc(mm)}</div>` : ''}${showSrc && c.source ? `<div class="pill">${esc(c.source)}</div>` : ''}</article>`;
+    const gcHtml = (c.gain || c.cost) ? `<div class="gc-row">${c.gain ? `<span class="gc-item ok"><i>＋</i><span>${esc(c.gain)}</span></span>` : ''}${c.cost ? `<span class="gc-item no"><i>－</i><span>${esc(c.cost)}</span></span>` : ''}</div>` : '';
+    const footHtml = (gcHtml || mm) ? `<div class="story-foot">${gcHtml}${mm ? `<div class="moment-line"><span>${esc(mm)}</span></div>` : ''}</div>` : '';
+    return `<article class="card${isLead ? ' lead' : ''}">${(dimLabel || dt) ? `<div class="kicker"><span>${dimLabel ? '● ' + esc(dimLabel) : ''}</span>${dt ? `<span class="cdate">${esc(dt)}</span>` : ''}</div>` : ''}<h2>${emph(c.title || '')}</h2>${text ? `<p${c.eventTitle && !mm ? ' class="dual-title-body"' : ''}>${text}</p>` : ''}${footHtml}${showSrc && c.source ? `<div class="pill">${esc(c.source)}</div>` : ''}</article>`;
   }).join('')}</div>`;
 
   const renderGlossary = (list) => {
@@ -403,12 +460,13 @@ function stripSkillMomentPrefix(text) {
     return `<div class="glossary"><div class="box-k">${esc(locale.glossaryTitle)}</div>${items.slice(0, 6).map(g => `<div class="gl-item"><b>${esc(g.term)}</b>${esc(g.definition)}</div>`).join('')}</div>`;
   };
 
+  const domainProfiles = data.domainProfiles && typeof data.domainProfiles === 'object' ? data.domainProfiles : {};
   if (usageCards.length || usageAdvice || usageQuestion) {
     pages.push({
       id: 'usage',
       title: locale.pages.usage.title,
       sub: locale.pages.usage.sub,
-      body: () => `<div class="content">${usageCards.length ? renderCards(usageCards) : ''}${usageAdvice ? `<div class="box"><div class="box-k">${esc(locale.adviceH)}</div><p>${emph(usageAdvice)}</p></div>` : ''}${renderGlossary(usageCards)}${usageQuestion ? `<div class="q">${esc(usageQuestion)}</div>` : ''}</div>`,
+      body: () => `<div class="content">${renderSkillDefCard(domainProfiles.H, 'H', styleId, isZh)}${usageCards.length ? renderCards(usageCards) : ''}${usageAdvice ? `<div class="box"><div class="box-k">${esc(locale.adviceH)}</div><p>${emph(usageAdvice)}</p></div>` : ''}${renderGlossary(usageCards)}${usageQuestion ? `<div class="q">${esc(usageQuestion)}</div>` : ''}</div>`,
     });
   }
 
@@ -417,7 +475,7 @@ function stripSkillMomentPrefix(text) {
       id: 'ai',
       title: locale.pages.ai.title,
       sub: locale.pages.ai.sub,
-      body: () => `<div class="content">${aiCards.length ? renderCards(aiCards, Boolean(aiSource)) : ''}${aiSource ? `<div class="pill">${esc(aiSource)}</div>` : ''}${noteToAi ? `<div class="box ai-box"><div class="box-k">${esc(locale.noteToAiTitle)}</div><p>${esc(noteToAi)}</p></div>` : ''}${aiAdvice ? `<div class="box"><div class="box-k">${esc(locale.adviceA)}</div><p>${emph(aiAdvice)}</p></div>` : ''}${renderGlossary(aiCards)}${aiQuestion ? `<div class="q">${esc(aiQuestion)}</div>` : ''}</div>`,
+      body: () => `<div class="content">${renderSkillDefCard(domainProfiles.A, 'A', styleId, isZh)}${aiCards.length ? renderCards(aiCards, Boolean(aiSource)) : ''}${aiSource ? `<div class="pill">${esc(aiSource)}</div>` : ''}${noteToAi ? `<div class="box ai-box"><div class="box-k">${esc(locale.noteToAiTitle)}</div><p>${esc(noteToAi)}</p></div>` : ''}${aiAdvice ? `<div class="box"><div class="box-k">${esc(locale.adviceA)}</div><p>${emph(aiAdvice)}</p></div>` : ''}${renderGlossary(aiCards)}${aiQuestion ? `<div class="q">${esc(aiQuestion)}</div>` : ''}</div>`,
     });
   }
 
@@ -426,7 +484,7 @@ function stripSkillMomentPrefix(text) {
       id: 'society',
       title: locale.pages.society.title,
       sub: locale.pages.society.sub,
-      body: () => `<div class="content">${societyCards.length ? renderCards(societyCards) : ''}${societyAdvice ? `<div class="box"><div class="box-k">${esc(locale.adviceS)}</div><p>${emph(societyAdvice)}</p></div>` : ''}${renderGlossary(societyCards)}${societyQuestion ? `<div class="q">${esc(societyQuestion)}</div>` : ''}</div>`,
+      body: () => `<div class="content">${renderSkillDefCard(domainProfiles.S, 'S', styleId, isZh)}${societyCards.length ? renderCards(societyCards) : ''}${societyAdvice ? `<div class="box"><div class="box-k">${esc(locale.adviceS)}</div><p>${emph(societyAdvice)}</p></div>` : ''}${renderGlossary(societyCards)}${societyQuestion ? `<div class="q">${esc(societyQuestion)}</div>` : ''}</div>`,
     });
   }
 
@@ -491,8 +549,8 @@ function stripSkillMomentPrefix(text) {
   }).join('\n');
 
   const darkRules = theme === 'light' ? '' : (theme === 'dark'
-    ? `:root{--paper:${civ.dark.paper};--card:${civ.dark.card};--ink:#f3ede2;--sub:#c9c1b4;--faint:#999082;--line:rgba(255,255,255,.14);--ac:${civ.dark.ac};--ac2:${civ.dark.ac2};--gold:#e0bf7c;}`
-    : `@media (prefers-color-scheme: dark){:root{--paper:${civ.dark.paper};--card:${civ.dark.card};--ink:#f3ede2;--sub:#c9c1b4;--faint:#999082;--line:rgba(255,255,255,.14);--ac:${civ.dark.ac};--ac2:${civ.dark.ac2};--gold:#e0bf7c;}}`);
+    ? `:root{--paper:${civ.dark.paper};--card:${civ.dark.card};--ink:#f3ede2;--sub:#c9c1b4;--faint:#999082;--line:rgba(255,255,255,.14);--ac:${civ.dark.ac};--ac2:${civ.dark.ac2};--gold:#e0bf7c;--gain:#8ec5b3;--cost:#dca489;--plq-bg:#252a33;--plq-tag:#bed2e8;--pat-op:.26;}`
+    : `@media (prefers-color-scheme: dark){:root{--paper:${civ.dark.paper};--card:${civ.dark.card};--ink:#f3ede2;--sub:#c9c1b4;--faint:#999082;--line:rgba(255,255,255,.14);--ac:${civ.dark.ac};--ac2:${civ.dark.ac2};--gold:#e0bf7c;--gain:#8ec5b3;--cost:#dca489;--plq-bg:#252a33;--plq-tag:#bed2e8;--pat-op:.26;}}`);
 
   return `<!doctype html>
 <html lang="${esc(lang)}">
@@ -514,7 +572,7 @@ body{margin:0;background:#111;display:flex;flex-direction:column;align-items:cen
 .pno{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--faint);font-variant-numeric:tabular-nums;font-size:10.5px;}
 .headline{margin:20px 0 0;font-family:var(--serif);font-size:30px;line-height:1.25;overflow-wrap:anywhere;}
 .cover-date{margin:8px 0 0;font-size:11px;color:var(--ac);letter-spacing:.04em;font-variant-numeric:tabular-nums;}
-.cover-epigraph{margin:8px 0 0;font-family:var(--serif);font-size:14px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere;}
+.cover-epigraph{margin:10px 0 0;font-family:var(--serif);font-size:14px;line-height:1.56;color:var(--ink);overflow-wrap:anywhere;}
 .summary{margin:10px 0 0;font-size:13.2px;line-height:1.78;color:var(--sub);overflow-wrap:anywhere;}
 .inner-head .kicker{margin:14px 0 0;}
 .inner-head h1{margin:4px 0 0;font-family:var(--serif);font-size:21px;line-height:1.3;overflow-wrap:anywhere;}
@@ -531,17 +589,43 @@ body{margin:0;background:#111;display:flex;flex-direction:column;align-items:cen
 .panel-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;font-size:10.5px;color:var(--sub);}
 .ridge{width:100%;height:68px;display:block;}
 .axis{display:flex;justify-content:space-between;font-size:9.5px;color:var(--faint);font-family:ui-monospace,Menlo,monospace;margin-top:4px;}
-.cards{display:grid;grid-template-columns:1fr;gap:12px;}
-.card{position:relative;overflow:hidden;border-left:3px solid var(--ac);border-radius:0 14px 14px 0;}
-.card.lead{padding:16px 16px 14px;}
+.cards{display:grid;grid-template-columns:1fr;gap:15px;}
+.card{position:relative;overflow:hidden;border-left:3px solid var(--ac);border-radius:0 14px 14px 0;padding:16px 17px 15px;}
+.card.lead{padding:16px 17px 15px;}
 .lead-q{display:none;}
-.kicker{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--ac);margin-bottom:6px;letter-spacing:.04em;font-weight:600;}
+.kicker{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--ac);margin-bottom:8px;letter-spacing:.04em;font-weight:600;}
 .cdate{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;color:var(--faint);font-weight:400;}
-.card h2{position:relative;margin:0 0 6px;font-family:var(--serif);font-size:15px;line-height:1.38;overflow-wrap:anywhere;}
-.card p,.box p{position:relative;margin:0;font-size:12.4px;line-height:1.68;color:var(--sub);overflow-wrap:anywhere;}
+.card h2{position:relative;margin:0 0 8px;font-family:var(--serif);font-size:15px;line-height:1.48;overflow-wrap:anywhere;}
+.card p,.box p{position:relative;margin:0;font-size:12.6px;line-height:1.78;color:var(--sub);overflow-wrap:anywhere;}
 .dual-title-body{white-space:pre-line;}
-.moment-strip{position:relative;margin-top:9px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--ac) 6%,transparent);font-size:11.4px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere;}
-.mtag{display:inline-block;margin-right:6px;font-size:9.5px;font-weight:600;color:var(--ac);}
+.story-foot{margin-top:11px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;}
+.gc-row{display:flex;flex-wrap:wrap;gap:5px 15px;align-items:baseline;font-size:11.4px;line-height:1.56;}
+.gc-item{display:inline-flex;align-items:baseline;gap:5px;color:var(--sub);}
+.gc-item i{font-style:normal;font-size:11px;font-weight:700;line-height:1;}
+.gc-item.ok i{color:var(--gain,#336e5d);}
+.gc-item.no i{color:var(--cost,#a05b3e);}
+.moment-line{display:flex;align-items:baseline;gap:7px;font-size:11.8px;line-height:1.66;color:var(--faint);}
+.moment-line::before{content:"“";font-family:var(--serif);font-size:20px;line-height:.65;color:color-mix(in srgb,var(--ac) 66%,var(--faint));transform:translateY(3px);flex:none;}
+.moment-line span{font-family:var(--serif);color:var(--ink);opacity:.88;overflow-wrap:anywhere;}
+.def-card{position:relative;overflow:hidden;border-radius:16px;border:1px solid color-mix(in srgb,var(--def-c,var(--ac)) 26%,var(--line));background:color-mix(in srgb,var(--card) 93%,var(--def-c,var(--ac)));padding:18px 18px 17px;isolation:isolate;}
+.def-card[data-domain="A"]{--def-c:var(--ac2);}
+.def-card[data-domain="S"]{--def-c:var(--gain,#336e5d);}
+.def-pat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;color:var(--def-c,var(--ac));opacity:var(--pat-op,.16);-webkit-mask-image:radial-gradient(ellipse 84% 100% at 88% 26%,#000 0%,rgba(0,0,0,.68) 44%,rgba(0,0,0,.10) 100%);mask-image:radial-gradient(ellipse 84% 100% at 88% 26%,#000 0%,rgba(0,0,0,.68) 44%,rgba(0,0,0,.10) 100%);}
+.def-inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:9px;}
+.def-kicker{display:inline-flex;align-items:center;gap:6px;font-size:10.2px;font-weight:600;letter-spacing:.07em;color:var(--def-c,var(--ac));}
+.def-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.def-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.def-title{margin:0;font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.26;color:var(--ink);overflow-wrap:anywhere;}
+.def-title.is-long{font-size:19.5px;line-height:1.34;}
+.def-code{font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:600;padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--def-c,var(--ac)) 14%,transparent);color:var(--def-c,var(--ac));white-space:nowrap;}
+.def-tagline{margin:0;font-size:12.4px;line-height:1.62;color:var(--sub);}
+.def-traits{display:flex;flex-wrap:wrap;gap:5px;}
+.def-trait{font-size:10.2px;font-weight:500;padding:2px 8.5px;border-radius:999px;background:color-mix(in srgb,var(--paper) 74%,transparent);border:1px solid color-mix(in srgb,var(--def-c,var(--ac)) 22%,var(--line));color:var(--sub);}
+.def-axes{display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--def-c,var(--ac)) 22%,var(--line));}
+.def-axis{display:flex;flex-direction:column;gap:4px;}
+.def-track{position:relative;height:4px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);}
+.def-track i{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--def-c,var(--ac));border:2px solid var(--card);transform:translate(-50%,-50%);}
+.def-lbl{display:flex;justify-content:space-between;font-size:9.8px;color:var(--faint);}
 .glossary{padding:13px 14px;border-radius:12px;background:var(--card);border:1px dashed var(--line);display:flex;flex-direction:column;gap:6px;}
 .gl-item{font-size:11.4px;line-height:1.52;color:var(--sub);overflow-wrap:anywhere;}
 .gl-item b{color:var(--ac);margin-right:6px;}

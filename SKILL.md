@@ -187,8 +187,6 @@ node <SKILL_ROOT>/scripts/render-review-html.mjs ~/.melete/skill/reviews/<文件
 | `references/triggers.md` | 该不该触发：正例、反例、说不清时 |
 | `references/discovery.md` | 「你的新世界」按需联网发现的范围与交付方式 |
 | `references/share-spec.md` | 分享放什么、不放什么、安全红线 |
-
-- 自由复盘 `freeReview.cards` 上限 15 张（天花板而非指标，不凑数）；可选 `extraStats`（「延伸统计」开放 JSON，3–5 项：`source: "local" | "ai-estimate"`，`definition` 仅在插件端悬停显示，分享长图不放口径说明）。
 | `references/gotchas.md` | 真实踩过的坑 |
 | `assets/share.html` | 单张精简分享模板 |
 | `scripts/validate-review.mjs` | 用草稿组装正文，交付前核验每张卡的双标题 |
@@ -200,3 +198,9 @@ node <SKILL_ROOT>/scripts/render-review-html.mjs ~/.melete/skill/reviews/<文件
 | `scripts/melete-digest.mjs` | 通用多宿主只读摘要与统计脚本（支持 Antigravity / Claude Code / Codex / WorkBuddy / DSH） |
 | `scripts/tool-capabilities.mjs` | 跨工具 10 类做法映射与 24h/12m 节律统计共用模块 |
 | `scripts/dsh-digest.ts` | 单独读取 DSH 会话日志的摘要脚本 |
+
+## 补充约定
+
+- **记忆空间（艺术编辑部 Bento）**：按活跃时段加权分桶采样，降权一次性测试/探针回执会话；`threads` 使用 6–14 字平实项目或事件名，按 `main`（持续工作/写作/研究）与 `life`（日常/随想）分区，支持 `works`（成品目录）与 `stages`（阶段轨迹）；节律图按真实天数自适应变形（`≤2 天` 单日轴 / `3–14 天` 点阵 / `15–62 天` 日历热力格 / `>62 天` 月度点阵），详情核对统一使用居中弹窗。
+- **自由复盘与延伸统计**：`freeReview.cards` 上限 15 张（天花板而非指标，不凑数）；可选 `extraStats`（「延伸统计」开放 JSON，3–5 项：`source: "local" | "ai-estimate"`，`definition` 仅在插件端悬停显示，分享长图不放口径说明）。
+- **字体**：本机与离线导出使用系统字体回退栈（零联网、零授权风险）。
