@@ -1,6 +1,16 @@
 # Changelog
 
+## 0.11.17 — 2026.12.30
 
+### 中文
+
+- 同步自由复盘与静态渲染减负：移除 `memEdits` 编辑层、停用卡片（`modeMeter / dotMatrix / pills`）、旧 `blocks` 兼容层及 `renderFreeBlockHtml`，统一使用万花筒 `cards` 结构与契约校验；同步更新 `references/report-template.md`。
+- 更新 README 示例图链接为 GitHub raw URL，并重新渲染 8 种语言的新版虚构示例截图（展示三域定调卡片、几何底纹与无框 `＋ / －` / 引号样式）。
+
+### English
+
+- Synced Free Review and static renderer slimming: removed `memEdits`, retired card types (`modeMeter / dotMatrix / pills`), the old `blocks` compat layer, and `renderFreeBlockHtml`, standardizing on kaleidoscope `cards` and updated contract tests; cleaned `references/report-template.md`.
+- Switched README demo screenshots to GitHub raw URLs and refreshed all 8 language fictional demo PNGs showcasing domain profile cards, geometric linework, and borderless `＋ / －` and quote markers.
 
 ## 0.11.16 — 2026.12.29
 

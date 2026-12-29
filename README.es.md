@@ -1,6 +1,6 @@
 # Melete Skill
 
-**Melete 2026.12.23 · Mneme Pro · 0.11.16**
+**Melete 2026.12.30 · Mneme Pro · 0.11.17**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · Español · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
@@ -24,7 +24,7 @@ Todas las versiones comparten un marco de cuatro espejos: cómo usas la IA, cóm
 
 ### Ejemplo ficticio
 
-![Ejemplo ficticio · Melete](docs/demo/es.png)
+![Ejemplo ficticio · Melete](https://raw.githubusercontent.com/yancanny/melete-skill/main/docs/demo/es.png)
 
 - **Quería cancelar una reunión y acabé ensayando cinco conversaciones.**
 - **Dejé una prueba A/B toda la noche. Ambos grupos tenían la misma configuración.**

@@ -143,29 +143,22 @@ export function renderInteractiveReviewHtml(data, { includeSelf = true, showVeri
       }))
     : [];
   const selfDomain = includeSelf ? {
-    cards: toCards(data.self || data.inner, true),
+    cards: toCards(data.self, true),
     placards: portraitPlacards,
     adviceText: redact(data.selfAdvice || data.advice?.I?.[0]?.body || ''),
     question: redact(data.selfQuestion || data.chapterQuestions?.I || ''),
   } : null;
   const rawMem = data.memory && typeof data.memory === 'object' ? data.memory : null;
-  const memEdits = data.memoryEdits && typeof data.memoryEdits === 'object' ? data.memoryEdits : {};
-  const hiddenMem = new Set(Array.isArray(memEdits.hidden) ? memEdits.hidden : []);
-  const pinnedMem = new Set(Array.isArray(memEdits.pinned) ? memEdits.pinned : []);
-  const memNotes = memEdits.notes && typeof memEdits.notes === 'object' ? memEdits.notes : {};
   const mapMemList = (list, filterFn = () => true) => (Array.isArray(list) ? list : [])
-    .filter(item => item && !hiddenMem.has(item.id) && filterFn(item))
-    .sort((a, b) => (pinnedMem.has(b.id) ? 1 : 0) - (pinnedMem.has(a.id) ? 1 : 0))
+    .filter(item => item && filterFn(item))
     .map(item => ({
       ...item,
-      pinned: pinnedMem.has(item.id),
       title: redact(item.title || ''),
       span: redact(item.span || ''),
       summary: redact(item.summary || ''),
       note: redact(item.note || ''),
       where: redact(item.where || ''),
       outcome: redact(item.outcome || ''),
-      userNote: includeSelf && memNotes[item.id] ? redact(String(memNotes[item.id])) : '',
       beats: Array.isArray(item.beats) ? item.beats.map(b => ({
         ...b,
         date: redact(b?.date || ''),

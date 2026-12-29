@@ -27,7 +27,6 @@ import {
   normalizeFreeReview,
   paginateFreeReview,
   promoFooterHtml,
-  renderFreeBlockHtml,
   renderPrismaCardStaticHtml,
 } from './free-review.mjs';
 
@@ -358,7 +357,7 @@ export function renderDeckHtml(data, { includeSelf = true, includeFree = true, i
       sub: fp.index === 0 ? (fp.subtitle || freeLabels.sub) : aiAttributionText(lang),
       body: () => fp.mode === 'kaleidoscope' && fp.cards?.length
         ? `<div class="content fr-share-content kp-share-content">${fp.cards.map(c => renderPrismaCardStaticHtml(c, lang, { showVerifiedSources: showSources })).join('')}${fp.index === fp.total - 1 ? `<p class="fr-share-attr">${esc(aiAttributionText(lang))}</p>` : ''}</div>`
-        : `<div class="content fr-share-content">${fp.blocks.map(b => renderFreeBlockHtml(b, lang)).join('')}${fp.index === fp.total - 1 ? `<p class="fr-share-attr">${esc(aiAttributionText(lang))}</p>` : ''}</div>`,
+        : '',
     });
   }
 
@@ -697,8 +696,6 @@ mark{background:rgba(184,145,63,.22);color:var(--ink);padding:1px 3px;border-rad
 .kp-split-l{background:var(--ac-soft);}.kp-split-r{background:color-mix(in srgb,var(--ac2) 22%,transparent);}
 .kp-chips{display:flex;flex-wrap:wrap;gap:5px;}
 .kp-chips span{padding:2px 8px;border-radius:99px;font-size:10px;border:1px solid var(--line);color:var(--sub);}
-.kp-pills{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;}
-.kp-pills li{padding:7px 10px;border-radius:8px;background:color-mix(in srgb,var(--paper) 65%,var(--card));font-size:11.4px;line-height:1.48;color:var(--ink);}
 .kp-tl{margin:0;padding:0 0 0 12px;border-left:2px solid var(--ac);list-style:none;display:flex;flex-direction:column;gap:6px;font-size:11.4px;line-height:1.5;color:var(--sub);}
 .kp-tl b,.kp-tl strong{color:var(--ink);margin-right:5px;}
 .fr-h{margin:4px 0 0;font-family:var(--serif);font-size:15px;line-height:1.34;color:var(--ink);}

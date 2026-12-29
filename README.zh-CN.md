@@ -1,6 +1,6 @@
 # Melete Skill
 
-**Melete 2026.12.23 · Mneme Pro · 0.11.16**
+**Melete 2026.12.30 · Mneme Pro · 0.11.17**
 
 简体中文 · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
@@ -24,7 +24,7 @@
 
 ### 虚构示例
 
-![虚构示例 · Melete](docs/demo/zh.png)
+![虚构示例 · Melete](https://raw.githubusercontent.com/yancanny/melete-skill/main/docs/demo/zh.png)
 
 - **为了少开会，我和 AI 开了一场更长的会。**
 - **我跑了一夜 A/B，早上发现它把两组设成了一样。**

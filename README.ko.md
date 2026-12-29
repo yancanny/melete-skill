@@ -1,6 +1,6 @@
 # Melete Skill
 
-**Melete 2026.12.23 · Mneme Pro · 0.11.16**
+**Melete 2026.12.30 · Mneme Pro · 0.11.17**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · 한국어 · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
@@ -24,7 +24,7 @@ GitHub의 melete-skill로 내 AI 협업 방식을 복기해 줘.
 
 ### 가상의 예시
 
-![가상의 예시 · Melete](docs/demo/en.png)
+![가상의 예시 · Melete](https://raw.githubusercontent.com/yancanny/melete-skill/main/docs/demo/en.png)
 
 - **회의를 줄이려다가 AI와 다섯 번이나 더 긴 리허설 회의를 했다.**
 - **밤새 A/B 테스트를 돌렸는데, 아침에 보니 에이전트가 두 그룹을 똑같이 설정해 두었다.**
