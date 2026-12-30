@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.18 — 2026.12.31
+
+### 中文
+
+- 同步 `free-review.mjs` 与 `review-html-renderer.mjs` 平实文案：更新九语小标题（`整体印象` / `执笔 AI 自述` / `留给以后的话`）及静态渲染方法库匹配文案，移除旧「镜子旁边的路」表达。
+
+### English
+
+- Synced plain-language updates in `free-review.mjs` and `review-html-renderer.mjs`: refreshed 9-language Free Review labels (`Overall impression`, `Writer AI note`, `Notes for later`) and updated static HTML catalog-matching copy.
+
 ## 0.11.17 — 2026.12.30
 
 ### 中文
