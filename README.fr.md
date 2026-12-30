@@ -1,6 +1,6 @@
 # Melete Skill
 
-**Melete 2026.12.31 · Mneme Pro · 0.11.18**
+**Melete 2026.12.31 · Mneme Pro · 0.12.0**
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · Français · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 

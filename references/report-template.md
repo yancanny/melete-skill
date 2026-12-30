@@ -68,7 +68,7 @@ by: {做回顾的 AI}
 
 ## 一、你的用法
 
-### 1. {title：名词性类型判断} · `{维度编号 一级方向 · 细分}`
+### 1. {title：4–16 字直白判断} · `{维度编号 一级方向 · 细分}`
 {eventTitle：事件概括}
 
 {analysis：3–4 句表层人话正文}
@@ -150,20 +150,21 @@ by: {做回顾的 AI}
 - **独立席位与目标名额**：每期成功生成的自由复盘包含 `tasteProfile`（1 份底色）、`selfPortrait`（1 份自画像）、`cards`（稳健 **6–9 张** / 旗舰 **8–12 张**，接收上限 16 张，材料少可少出）以及 `memo`（**0–1 份**便笺，材料少或无合适瞬间可缺席）。稳健目标合计 **8–12**，旗舰 **10–15**。
 - **自画像（`selfPortrait`，AI 看自己）**：由当期主笔以第一人称「我」回应自由邀请（“这次有人请你回看你们的合作，重新读过之后，你自己有什么想说的？”）。生成前随机抽取 2 个可选方向（如自述、简历、自问自答、搭档日记、自我评价、给未来的留言、扉页小传、辩护词；本机记录上期形式标记时降低连出概率），AI 可任选、混合或另创。可自取昵称 `nickname`、表达偏爱/分歧/遗憾/追问、用安全白名单静态 SVG 画自己（`svg`），也可留一段 `messageForNext` 给未来用户或下一位 AI（仅作当期作品保存，是否转交由用户决定）。另存 `modelIdentity`（`displayName` / `modelId` / `version` / `provider` / `host` / `generatedAt` / `basis`: `response`｜`host-selected`｜`platform-only`｜`unknown` / `writerRole`: `collaborator`｜`reviewer-only`｜`unknown` / `participants`），缺项留空不猜测，随复盘保存、重读、导出和删除；仅参与复盘的主笔从读者视角区分历史参与者。
 - **便笺（`memo`，AI 看我们）**：独立于普通短评 `note`。建议 **50–120 个汉字**（可更短），围绕一次可核对的合作瞬间（`moment: { when, quote, source }`），像平等的伙伴随手留几行字——承认误解、保留一点分歧、回应某个选择或记一件小事，几句话即可收尾。优先选与自画像、普通短评互补的瞬间。
-- **安全互动卡池（`cards`）**：从下列器物中按材料选出 12 种候选（旗舰 16 种），再挑 3–4 种形态呈现各自独立的观察，每张标 `priority`（1=必留、2=重要、3=可选）与柔和色调 `tone`（`rose`/`indigo`/`amber`/`jade`/`plum`/`sky`）：
-  - `cutout`（取舍，`kept` 写保留项，`dropped` 为 1–4 个放弃项，`reason` 写依据）
-  - `domino`（连锁反应，`items` 为 3–6 个有依据的步骤，每项含 `label` 和 `note`）
-  - `palimpsest`（重写本，`layers` 为 2–5 个原话版本，每项含 `text` 和可选的 `when`）
+- **安全互动卡池（`cards`）**：从下列器物中按材料选出，每张标 `priority`（1=必留、2=重要、3=可选）与柔和色调 `tone`（`rose`/`indigo`/`amber`/`jade`/`plum`/`sky`）：
+  - `cutout`（取舍，`kept` 为**字符串**，`dropped` 为 1–4 个字符串数组，`reason` 写依据）
+  - `domino`（连锁反应，`items` 为 3–6 项，每项含 `label` 和 `note`）
+  - `palimpsest`（重写本，`layers` 为 2–5 项，每项含 `text` 和可选的 `when`）
   - `mindmap`（中心 + 2–6 节点与详情）
-  - `flow`（自由关系/流转图解，`nodes` + `edges` 由前端自动居中排版与避让边标签）
+  - `flow`（自由关系/流转图解，`nodes` + `edges`）
   - `miniMock`（前后双帧排版缩略对比）
   - `flipCard`（正反两面反差牌）
-  - `spectrum`（光谱尺 + 2–5 锚点）
-  - `splitBar`（双侧分工比例条）
-  - `timeline`（按时间展开的短节点）
+  - `spectrum`（光谱尺：`leftLabel`、`rightLabel`、`marks: [{ pos, label, detail }]`）
+  - `splitBar`（双侧分工比例条：`left: { label, pct, items }`、`right: { label, pct, items }`）
+  - `timeline`（按时间展开的短节点：`items: [{ when, label, text }]`）
   - `stamp`（精选本人短原话邮票）
   - `note`（直白短评 / 一点代价 / 留白）
-  - `customDiagram`（1–2 张专属纯白名单静态 SVG 图解，仅允许 `svg/g/path/circle/ellipse/rect/line/polyline/polygon/text/tspan` 及基础几何文字属性；无脚本、事件或外链；异常时自动退化为文字卡）
+  - `customDiagram`（1–2 张专属纯白名单静态 SVG 图解，无脚本、事件或外链；异常时退化为文字卡）
+  - 注：`selfPortrait.signoff` 只写落款角色（如「当期执笔」），不要重复 `nickname`；`anchorTime` 写单行字符串；`shareMoment` 不套外层「」。
 - **静态展开与隐私**：离线详细 HTML 与分享 PNG 自动将每张互动卡、`selfPortrait` 与 `memo` 展开为静态内容，按完整卡片与 `priority` 排页（最多 5 张单页顺延）。自由复盘基于脱敏记录生成，可包含对状态、情绪或健康的猜测（标明为猜测，涉及健康时标注「非医疗诊断」角标并提示以医生诊断为准）；对外分享前提醒用户核对可能包含的短原话或个人状态细节。关闭来源名称展示（`showVerifiedSources = false` / `--hide-sources`）时同步隐藏自画像落款中的模型身份字段。
 
 ```json

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.12.0 — 2026.12.31
+
+### 中文
+
+- **共享静态器物样式与新长图渲染器**：从 `review-html-renderer.mjs` 抽离共用 `scripts/kp-static-css.mjs`，补齐多页分享长图此前缺失的 113 个 `kp-* / fr-*` 类名（并补上 `kp-wx-card`），全局消除长图与静态器物卡片上的左侧粗边月牙边，统一为四边等宽 `1px` 细描边。
+- **渐进同构页序与排版修复**：新增 `scripts/share-deck-renderer.mjs`，`render-share.mjs` 瘦身为薄 CLI。支持按插件端顺序（封面 → 记忆空间 → 你的用法 → AI 的表现 → 社会互动 → AI 的信 → 自画像 → 自由复盘 → 你的新世界）渐进呈现，缺失项自动跳过；每域默认精选前 3 张防止拉成超长图；修复封面重复日期、山脊图 X 轴对齐、深色模式 `--bg` 对比度、自由复盘续页副标题重复、`shareMoment` 双开引号与 `anchorTime` 对象渲染。
+- **默认导出边界与文档瘦身**：与插件端一致，分享长图默认不包含域四「自我观察」（仅显式传 `--include-self` 时输出），离线交互 HTML 继续将其默认合在火漆信封里；维持 `--theme auto` 跟随系统深浅色。精简 `SKILL.md`（25.6 KB → ~8.7 KB），统一 `report-template.md`、`share-spec.md`、`procedure.md`、`principles.md` 与 `gotchas.md` 口径，并加固 `review-contract.mjs` 字段校验与 CSS 零缺失回归测试。
+
+### English
+
+- **Shared static artifact CSS & new deck renderer**: Extracted `scripts/kp-static-css.mjs` from `review-html-renderer.mjs` so offline HTML and share decks stay in sync, restoring all 113 previously missing `kp-* / fr-*` classes (plus `kp-wx-card`) and removing thick left crescent borders in favor of uniform `1px` borders.
+- **Progressive isomorphic deck order & visual fixes**: Added `scripts/share-deck-renderer.mjs` and slimmed `render-share.mjs` into a thin CLI. Decks follow the plugin order (Cover → Memory Space → How You Use AI → How AI Performed → Social Interaction → Letter from AI → Self Portrait → Free Review → Your New World), skipping absent sections gracefully and capping each domain page at 3 highlight cards. Fixed duplicate cover dates, monthly ridge axis alignment, dark-mode `--bg` contrast, repeated Free Review continuation subtitles, doubled quotes on `shareMoment`, and object-valued `anchorTime`.
+- **Self-observation default & Skill doc slimming**: Aligned with the plugin, share decks now exclude self-observation by default (pass `--include-self` to include it), while offline interactive HTML keeps it sealed inside the wax envelope by default; `--theme auto` continues to follow system appearance. Slimmed `SKILL.md` (~25.6 KB → ~8.7 KB), unified `report-template.md`, `share-spec.md`, `procedure.md`, `principles.md`, and `gotchas.md`, and added `freeReview` field checks plus zero-missing CSS coverage tests.
+
 ## 0.11.18 — 2026.12.31
 
 ### 中文

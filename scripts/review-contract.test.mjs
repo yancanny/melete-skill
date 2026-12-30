@@ -36,6 +36,7 @@ import {
   renderMemoStaticHtml,
 } from './free-review.mjs';
 import { renderDeckHtml } from './render-share.mjs';
+import { KP_STATIC_CSS } from './kp-static-css.mjs';
 import { checkShare, isStaticHtml } from './check-share.mjs';
 
 const cards = {
@@ -161,12 +162,16 @@ test('详细 HTML、多页分享和单张分享入口均保留新旧标题与正
   writeFileSync(input, JSON.stringify(review));
   assertSuccess(run('./render-review-html.mjs', input, '--out', dir, '--name', 'detail', '--style', 'greek'));
   assertSuccess(run('./render-share.mjs', input, '--out', dir, '--name', 'deck', '--style', 'greek', '--html'));
+  assertSuccess(run('./render-share.mjs', input, '--out', dir, '--name', 'deck-self', '--style', 'greek', '--html', '--include-self'));
   const detail = readFileSync(join(dir, 'detail.html'), 'utf8');
   const deck = readFileSync(join(dir, 'deck.html'), 'utf8');
+  const deckSelf = readFileSync(join(dir, 'deck-self.html'), 'utf8');
   assert.ok(!deck.includes('Melete · Melete'), 'deck footer must not repeat Melete prefix');
-  for (const [card] of Object.values(review)) {
+  assert.ok(!deck.includes(review.self[0].title), 'default share CLI excludes self observation');
+  for (const [key, [card]] of Object.entries(review)) {
     assertCard(detail, 'h3', card, '分析解释了情境与代价。');
-    assertCard(deck, 'h2', card, card.shareLine);
+    assertCard(deckSelf, 'h2', card, card.shareLine);
+    if (key !== 'self') assertCard(deck, 'h2', card, card.shareLine);
   }
   const inputDe = join(dir, 'input-de.json');
   writeFileSync(inputDe, JSON.stringify({ ...review, lang: 'de' }));
@@ -312,18 +317,24 @@ test('封面标题、跨年时区、旧报告重导不改日期、页序与九�
   const withCover = renderDeckHtml(base, { includeSelf: true, includeFree: true, includeCover: true, style: 'chinese' });
   const idsWithCover = [...withCover.matchAll(/data-page="([^"]+)"/g)].map(m => m[1]);
   assert.equal(idsWithCover[0], 'overview');
-  assert.equal(idsWithCover[1], 'free-1');
-  assert.ok(idsWithCover.indexOf('usage') > idsWithCover.indexOf('free-1'));
+  assert.ok(idsWithCover.indexOf('usage') < idsWithCover.indexOf('free-1'), 'free review follows public domains');
+  assert.ok(idsWithCover.indexOf('free-1') < idsWithCover.indexOf('newworld'), 'newworld stays last');
+  assert.ok(idsWithCover.includes('self'), 'explicit includeSelf adds self page');
   assert.equal(withCover.split('class="promo-foot"').length - 1, 1);
   assert.ok(withCover.includes('我和 AI 的 2026'));
   assert.ok(withCover.includes('2026.01.01 – 2026.12.20'));
-  assert.ok(withCover.includes('由你选用的 AI 生成'));
+  assert.equal(withCover.includes('class="cover-date"'), false, 'cover must not duplicate date when range matches subtitleDate');
   assert.equal(isStaticHtml(withCover), true);
   assert.deepEqual(checkShare(withCover, { isHtml: true, includeSelf: true }).errors, []);
 
+  const defaultPublic = renderDeckHtml(base, { includeFree: true, includeCover: true, style: 'chinese' });
+  const idsDefault = [...defaultPublic.matchAll(/data-page="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(idsDefault.includes('self'), false, 'default share deck excludes self observation');
+  assert.deepEqual(checkShare(defaultPublic, { isHtml: true, includeSelf: false }).errors, []);
+
   const withoutCover = renderDeckHtml(base, { includeSelf: true, includeFree: true, includeCover: false, style: 'chinese' });
   const idsWithoutCover = [...withoutCover.matchAll(/data-page="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(idsWithoutCover[0], 'free-1');
+  assert.equal(idsWithoutCover[0], 'usage');
   assert.equal(withoutCover.split('class="promo-foot"').length - 1, 1);
 
   const noFree = renderDeckHtml(base, { includeSelf: true, includeFree: false, includeCover: true, style: 'chinese' });
@@ -750,6 +761,50 @@ test('Mneme Pro: Skill renders 5-step static HTML, isolates private memory/lette
     },
   };
   const deckHtml = renderDeckHtml(bigDeck, { includeSelf: true, includeFree: true });
-  const pageCount = (deckHtml.match(/data-page="[^"]+"/g) || []).length;
-  assert.ok(pageCount >= 5 && pageCount <= 9, `expected 5..9 share deck pages, got ${pageCount}`);
+  const idsBig = [...deckHtml.matchAll(/data-page="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(idsBig.length >= 5 && idsBig.length <= 9, `expected 5..9 share deck pages, got ${idsBig.length}`);
+  assert.equal(idsBig[0], 'overview');
+  assert.equal(idsBig[1], 'memory');
+  assert.equal(idsBig[idsBig.length - 1], 'newworld');
+  const pubBigHtml = renderDeckHtml(bigDeck, { includeSelf: false, includeFree: true });
+  assert.doesNotMatch(pubBigHtml, /data-page="self"|data-page="letter"|data-page="portrait"|PRIVATE_SKILL_MOOD|先封闸者/);
+});
+
+test('KP_STATIC_CSS 完整覆盖 free-review.mjs 类名、零月牙边并校验关键器物字段', () => {
+  const frSrc = readFileSync(fileURLToPath(new URL('./free-review.mjs', import.meta.url)), 'utf8');
+  const deckSrc = readFileSync(fileURLToPath(new URL('./share-deck-renderer.mjs', import.meta.url)), 'utf8');
+  const emitted = new Set();
+  for (const m of frSrc.matchAll(/class="([^"]+)"/g)) {
+    for (const tok of m[1].split(/\s+/)) {
+      if (tok.includes('${') || tok.includes("'")) continue;
+      if (/^(kp-|fr-)/.test(tok)) emitted.add(tok);
+    }
+  }
+  const defined = new Set([...KP_STATIC_CSS.matchAll(/\.([a-zA-Z0-9_-]+)/g)].map(m => m[1]));
+  const missing = [...emitted].filter(c => !defined.has(c) && !['kp-wrap', 'kp-grid', 'kp-layout-'].some(p => c.startsWith(p)));
+  assert.deepEqual(missing, [], `missing classes in KP_STATIC_CSS: ${missing.join(', ')}`);
+  assert.doesNotMatch(KP_STATIC_CSS, /border-left:\s*[2-9](?:\.\d+)?px/i, 'KP_STATIC_CSS must have zero thick left crescent borders');
+  assert.doesNotMatch(deckSrc, /border-left:\s*[2-9](?:\.\d+)?px/i, 'share-deck-renderer must have zero thick left crescent borders');
+
+  const bad = report();
+  bad.freeReview = { cards: [{ type: 'cutout', kept: ['a'], dropped: 'b' }, { type: 'splitBar', left: 'bad' }, { type: 'spectrum', marks: 'bad' }] };
+  const errs = inspectReview(bad, { strict: true }).errors.join('\n');
+  assert.match(errs, /kept 必须是字符串/);
+  assert.match(errs, /dropped 必须是字符串数组/);
+  assert.match(errs, /left 必须是/);
+  assert.match(errs, /marks 必须是数组/);
+
+  const good = report();
+  good.usage[0].shareMoment = '「先别急着改」';
+  good.anchorTime = { time: '2026-12-31 00:12' };
+  good.monthlyPulse = [0, 0, 0, 0, 0, 0, 0, 0, 10, 20, 40, 80];
+  good.freeReview = { cards: [{ type: 'cutout', title: '取舍', kept: '核心边界', dropped: ['冗长草稿'], reason: '减负' }] };
+  const rendered = renderDeckHtml(good, { includeSelf: false, theme: 'light' });
+  assert.ok(!rendered.includes('[object Object]'), 'anchorTime object must render cleanly');
+  assert.ok(rendered.includes('2026-12-31 00:12'));
+  assert.ok(!rendered.includes('“「'), 'moment quotes must not double up');
+  assert.ok(rendered.includes('data-theme="light"'));
+  assert.ok(rendered.includes('axis-abs'));
+  const renderedDark = renderDeckHtml(good, { includeSelf: false, theme: 'dark' });
+  assert.match(renderedDark, /--paper:#[^;]+;--bg:#[^;]+;--card:/, 'darkRules must update --bg alongside --paper');
 });

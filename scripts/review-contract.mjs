@@ -93,6 +93,24 @@ export function inspectReview(review, { strict = false, assemble = false } = {})
     }
     errors.push(...issues.map(issue => `${location}.${issue}`));
   }
+  if (!legacy && review.anchorTime !== undefined && typeof review.anchorTime !== 'string' && !(review.anchorTime && typeof review.anchorTime === 'object' && typeof review.anchorTime.time === 'string')) {
+    errors.push('anchorTime 必须是单行字符串或含 time 字符串的对象');
+  }
+  if ((strict || assemble) && review.freeReview && typeof review.freeReview === 'object' && Array.isArray(review.freeReview.cards)) {
+    review.freeReview.cards.forEach((c, i) => {
+      if (!c || typeof c !== 'object') return;
+      const loc = `freeReview.cards[${i}]`;
+      if (c.type === 'cutout') {
+        if (c.kept !== undefined && typeof c.kept !== 'string') errors.push(`${loc}.kept 必须是字符串`);
+        if (c.dropped !== undefined && !Array.isArray(c.dropped)) errors.push(`${loc}.dropped 必须是字符串数组`);
+      } else if (c.type === 'splitBar') {
+        if (c.left !== undefined && (!c.left || typeof c.left !== 'object' || Array.isArray(c.left))) errors.push(`${loc}.left 必须是包含 label / pct / items 的对象`);
+        if (c.right !== undefined && (!c.right || typeof c.right !== 'object' || Array.isArray(c.right))) errors.push(`${loc}.right 必须是包含 label / pct / items 的对象`);
+      } else if (c.type === 'spectrum') {
+        if (c.marks !== undefined && !Array.isArray(c.marks)) errors.push(`${loc}.marks 必须是数组`);
+      }
+    });
+  }
   if (errors.length === 0) {
     for (const { card, body } of staged) {
       card.body = body;

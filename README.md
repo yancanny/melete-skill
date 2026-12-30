@@ -1,6 +1,6 @@
 # Melete Skill
 
-**Melete 2026.12.31 · Mneme Pro · 0.11.18**
+**Melete 2026.12.31 · Mneme Pro · 0.12.0**
 
 [简体中文](README.zh-CN.md) · English · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português](README.pt.md)
 
@@ -62,7 +62,7 @@ In tools that can run commands, use `node scripts/melete-digest.mjs --detect` to
 
 ## Data and model processing
 
-In tools with file access, debriefs are saved under `~/.melete/skill/reviews/`. Conversation processing depends on the tool and model you use. Self-observation is sealed by default and can be excluded on request (`--no-self`).
+In tools with file access, debriefs are saved under `~/.melete/skill/reviews/`. Conversation processing depends on the tool and model you use. Self-observation is excluded from share images by default (pass `--include-self` to include it) and sealed inside the envelope in offline HTML.
 
 ## Layout and license
 
